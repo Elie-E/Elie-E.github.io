@@ -95,7 +95,6 @@ const heroContentTranslations = {
     tags: ['System Design', 'Spec-Driven Development', 'Agentic Engineering', 'Cloud & DevOps'],
     ctaResume: 'View my resume',
     ctaProjects: 'See my projects',
-    available: 'Open to opportunities',
   },
   fr: {
     roleTitle: JOB_TITLE,
@@ -108,7 +107,6 @@ const heroContentTranslations = {
     tags: ['System Design', 'Spec-Driven Development', 'Agentic Engineering', 'Cloud & DevOps'],
     ctaResume: 'Voir mon CV',
     ctaProjects: 'Découvrir mes projets',
-    available: 'Disponible pour de nouvelles opportunités',
   },
   es: {
     roleTitle: JOB_TITLE,
@@ -121,7 +119,6 @@ const heroContentTranslations = {
     tags: ['System Design', 'Spec-Driven Development', 'Agentic Engineering', 'Cloud & DevOps'],
     ctaResume: 'Ver mi currículum',
     ctaProjects: 'Descubrir mis proyectos',
-    available: 'Disponible para nuevas oportunidades',
   },
 };
 
