@@ -14,166 +14,547 @@ const canonical = `https://elie-e.github.io/${lang}/services`;
 
 const translations = {
   en: {
-    description: 'Freelance web development services: new websites, bug fixes, maintenance plans and ongoing evolution.',
+    description: "Software engineering services: architecture and solution design, applications and SaaS, AI integration and workflow automation, agentic development workflows, cloud and production support.",
     nav: { services: 'Services', process: 'Process', contact: 'Contact', startProject: 'Start Project' },
     hero: {
-      subtitle: 'Freelance Web Developer / ',
-      titleAccent: 'I build, fix & evolve',
-      titleRest: 'websites that stay fast, stable and useful.',
-      desc1: 'Need a', new_website: 'new website', desc2: ', urgent', bug_fixes: 'bug fixes', desc3: ', or a dev to',
-      maintain: 'maintain & improve', desc4: 'what you already have? I help small businesses, solo founders and agencies keep sites fast, stable and effective.',
-      tags: ['Website creation', 'Debug & rescue', 'Maintenance plans', 'Ongoing evolution'],
-      viewServices: 'View services', bookCall: 'Book a short call',
-      metaLaunch: 'Launch', metaLaunchRest: 'new sites',
-      metaFix: 'Fix', metaFixRest: 'broken ones',
-      metaMaintain: 'Maintain', metaMaintainRest: 'long-term',
+      "subtitle": "Software Engineering & AI Services / ",
+      "titleAccent": "I design, build & ship",
+      "titleRest": "software that holds up in production.",
+      "desc1": "From a",
+      "new_website": "technical blueprint",
+      "desc2": " to a",
+      "bug_fixes": "production-ready product",
+      "desc3": ", I help founders, small teams and agencies to",
+      "maintain": "design, automate & run",
+      "desc4": "their software, with AI-powered workflows where they genuinely help.",
+      "tags": [
+        "Software & web",
+        "Architecture",
+        "AI & automation",
+        "Cloud & DevOps"
+      ],
+      "viewServices": "View services",
+      "bookCall": "Book a short call",
+      "metaLaunch": "Design",
+      "metaLaunchRest": "before building",
+      "metaFix": "Build",
+      "metaFixRest": "end to end",
+      "metaMaintain": "Run",
+      "metaMaintainRest": "in production"
     },
     services: {
       label: '/services', title: 'Clear ways to work together',
-      desc: "Start small (a fix), or go full build (new website). Everything is scoped clearly so you're never guessing.",
+      desc: "Start with a scoping session, a fix or a full build. Everything is scoped clearly so you're never guessing.",
       cards: [
-        { num: '01', title: 'New website or redesign', pill: 'Creation', body: "For when your current site feels old, off-brand, or you don't have one yet.", items: ['Structure & layout tailored to your content', 'Design & build (no bloated theme)', 'Performance & basic SEO pass', 'Launch support & handover'], note: 'Typical scope: landing page, business website, redesign, admin tool. ' },
-        { num: '02', title: 'Debug & rescue missions', pill: 'Fixes', body: 'Something is broken or slow? I investigate, explain clearly, and fix.', items: ['Broken layouts (often mobile-only)', 'Forms, checkout or login failing', 'Random errors & crashes', 'Sudden slowdowns after updates'], note: 'Usually starts as a fixed-price diagnostic + fix.' },
-        { num: '03', title: 'Maintenance & care plans', pill: 'Ongoing', body: 'For businesses that rely on their website and want it to stay healthy.', items: ['Regular updates & security patches', 'Monitoring & error alerts', 'Backups & rollback plan', 'Small content edits each month'], note: 'Goal: your website quietly stays stable in the background.' },
-        { num: '04', title: 'Evolution & new features', pill: 'Growth', body: 'Your site works, but you want it to do more: better UX, new flows, integrations.', items: ['New pages, components & layouts', 'Integrations (email tools, payments, analytics)', 'UX improvements & content restructuring', 'Small experiments (A/B tests)'], note: 'Project-based or monthly reserved hours.' },
+        {
+          "num": "01",
+          "title": "Software & Web Development",
+          "pill": "Build",
+          "body": "Websites, applications, SaaS, APIs and internal tools, from prototype to production.",
+          "items": [
+            "New websites and redesigns, no generic theme",
+            "Web applications, SaaS and internal tools",
+            "APIs and third-party integrations",
+            "New features and UX improvements on existing products"
+          ],
+          "note": "Typical scope: landing page, business site, MVP, admin tool."
+        },
+        {
+          "num": "02",
+          "title": "Architecture & Solution Design",
+          "pill": "Design",
+          "body": "Turn an idea or a business need into a technically sound, achievable project.",
+          "items": [
+            "Requirements analysis and technical scoping",
+            "Stack choices with explicit trade-offs",
+            "Application architecture and data modeling",
+            "Technical specifications and delivery plan"
+          ],
+          "note": "Deliverables: architecture notes, specs and an implementation plan."
+        },
+        {
+          "num": "03",
+          "title": "AI Integration & Workflow Automation",
+          "pill": "Automate",
+          "body": "Cut repetitive manual work and bring AI in where it adds real value.",
+          "items": [
+            "Business process and workflow automation",
+            "LLM integration in your product or internal tools",
+            "Document and data processing",
+            "Human validation steps and error handling"
+          ],
+          "note": "Deterministic automation first, AI agents only where they pay off."
+        },
+        {
+          "num": "04",
+          "title": "Agentic Development & Engineering Workflows",
+          "pill": "AI-dev",
+          "body": "Help small technical teams adopt AI coding agents with a structured, repeatable method.",
+          "items": [
+            "Spec-Driven Development workflow",
+            "Coding agent setup: project instructions, skills, permissions",
+            "Review and validation rules for generated code",
+            "Documentation and team onboarding"
+          ],
+          "note": "Goal: ship faster without losing control of quality."
+        },
+        {
+          "num": "05",
+          "title": "Cloud, DevOps & Production Support",
+          "pill": "Run",
+          "body": "Put applications in production and keep them healthy.",
+          "items": [
+            "Docker, deployment and CI/CD",
+            "Performance, caching and database optimisation",
+            "Monitoring, backups and incident response",
+            "Debugging, updates and long-term maintenance"
+          ],
+          "note": "From a one-off rescue to a monthly care plan."
+        }
       ],
     },
     process: {
       label: '/process', title: 'Simple collaboration flow',
       desc: 'No endless meetings. A clear path from "we have a problem" to "this feels much better".',
       cards: [
-        { num: '01', title: 'Brief', pill: '20–30 min', body: 'You share what\'s wrong or what you want to launch. A few key questions reveal priorities & constraints.' },
-        { num: '02', title: 'Plan & quote', pill: 'Scope', body: 'I outline options with trade-offs and a clear price. You choose what fits your stage right now.' },
-        { num: '03', title: 'Build & iterate', pill: 'Execution', body: 'I work in visible steps (links / short updates) so you can react early and avoid surprises.' },
-        { num: '04', title: 'Launch & beyond', pill: 'Aftercare', body: 'We launch calmly, fix last details, and optionally continue with maintenance or ongoing improvements.' },
+        {
+          "num": "01",
+          "title": "Discovery",
+          "pill": "20–30 min",
+          "body": "You share the problem or the goal. A few key questions reveal priorities, constraints and risks."
+        },
+        {
+          "num": "02",
+          "title": "Design & Specification",
+          "pill": "Scope",
+          "body": "I outline options with trade-offs, define the scope and deliverables, and give a clear price."
+        },
+        {
+          "num": "03",
+          "title": "Build & Validate",
+          "pill": "Execution",
+          "body": "I build in visible steps, with tests and review, so you can react early and avoid surprises."
+        },
+        {
+          "num": "04",
+          "title": "Deploy & Operate",
+          "pill": "Aftercare",
+          "body": "We ship calmly, document, and optionally continue with maintenance or ongoing improvements."
+        }
       ],
     },
     contact: {
       label: '/contact', title: 'Tell me what you need',
       desc: "A couple of paragraphs are enough. I'll reply with questions, a first direction, and a rough budget range.",
       formTitle: 'Project brief', formPill: 'Message',
-      fields: { name: 'Name / company', namePh: 'Who should I reply to?', email: 'Email', emailPh: 'you@company.com', type: 'What do you need?', typePh: 'New website, debug, maintenance, evolution...', budget: 'Rough budget (optional)', budgetPh: 'e.g. 500–1k, 1–3k, 5–10k, not sure yet', message: 'Project details', messagePh: 'Tell me what\'s broken, what you want to change, or what you want to launch.' },
+      fields: { name: 'Name / company', namePh: 'Who should I reply to?', email: 'Email', emailPh: 'you@company.com', type: 'What do you need?', typePh: "Architecture, application, automation, AI workflows, cloud / DevOps...", budget: 'Rough budget (optional)', budgetPh: 'e.g. 500–1k, 1–3k, 5–10k, not sure yet', message: 'Project details', messagePh: "Tell me what you want to build, automate or fix." },
       send: 'Send message', sending: 'Sending...', success: "✓ Message received. I'll reply shortly.", error: '✗ Something went wrong. Try emailing directly.',
       sideTitle: 'Signals & links', sidePill: 'Uplink',
       sideDesc: 'Remote-first. Async-friendly. Fast replies. Clear scope. Calm launches.',
-      sideItems: ['Good fit: solo founders, small teams, agencies needing an extra dev.', 'Typical projects: 1–8 weeks depending on scope.', 'Also available: monthly "on-call" support.'],
+      sideItems: ["Good fit: founders, small teams, agencies and engineering teams.", "Typical projects: 1–8 weeks depending on scope.", "Also available: monthly support and technical coaching."],
     },
     footer: 'Services',
-    terminalList: '[ new-site ] [ debug ] [ maintain ] [ evolve ]',
+    terminalList: "[ design ] [ build ] [ automate ] [ ai-dev ] [ run ]",
     terminalCommands: [
-      { input: 'new-site', output: ['→ custom website or redesign, no generic template.', 'includes structure, design, build and launch support.'] },
-      { input: 'debug',    output: ['→ investigate & fix issues on your existing site.', 'good for broken layouts, slow pages, failing forms.'] },
-      { input: 'maintain', output: ['→ ongoing updates, backups and monitoring.', 'your site stays stable and secure quietly in the background.'] },
-      { input: 'evolve',   output: ['→ new features, UX improvements & experiments.', 'so your website grows with your business instead of restarting from zero.'] },
+      {
+        "input": "design",
+        "output": [
+          "→ requirements, stack choices and architecture, with trade-offs.",
+          "you get specs and a delivery plan before any code is written."
+        ]
+      },
+      {
+        "input": "build",
+        "output": [
+          "→ websites, applications, SaaS, APIs and internal tools.",
+          "from prototype to production, with tests and handover."
+        ]
+      },
+      {
+        "input": "automate",
+        "output": [
+          "→ workflows automated, LLMs integrated where they add value.",
+          "with human validation and error handling built in."
+        ]
+      },
+      {
+        "input": "ai-dev",
+        "output": [
+          "→ spec-driven workflow and coding agents set up for your team.",
+          "shared conventions, review rules and documentation."
+        ]
+      },
+      {
+        "input": "run",
+        "output": [
+          "→ Docker, deployment, CI/CD, monitoring and backups.",
+          "plus performance work, debugging and long-term maintenance."
+        ]
+      }
     ],
+    hints: [{"cmd": "design", "text": "architecture & specs"}, {"cmd": "build", "text": "apps & SaaS"}, {"cmd": "automate", "text": "workflows & AI"}, {"cmd": "ai-dev", "text": "agentic workflows"}, {"cmd": "run", "text": "cloud & support"}],
   },
   fr: {
-    description: 'Services de développement web freelance : création de sites, corrections de bugs, plans de maintenance et évolution continue.',
+    description: "Services d'ingénierie logicielle : architecture et conception de solutions, applications et SaaS, intégration d'IA et automatisation de workflows, workflows de développement agentique, cloud et support en production.",
     nav: { services: 'Services', process: 'Processus', contact: 'Contact', startProject: 'Démarrer un projet' },
     hero: {
-      subtitle: 'Développeur Web Freelance / Studio de Services',
-      titleAccent: 'Je crée, corrige & fais évoluer',
-      titleRest: 'des sites qui convertissent.',
-      desc1: 'Besoin d\'un', new_website: 'nouveau site', desc2: ', de', bug_fixes: 'corrections urgentes', desc3: ', ou d\'un dev pour',
-      maintain: 'maintenir & améliorer', desc4: 'ce que vous avez déjà ? J\'aide les petites entreprises, fondateurs solo et agences à garder leurs sites rapides, stables et efficaces.',
-      tags: ['Création de site', 'Debug & urgence', 'Plans de maintenance', 'Évolution continue'],
-      viewServices: 'Voir les services', bookCall: 'Réserver un appel',
-      metaLaunch: 'Lancer', metaLaunchRest: 'de nouveaux sites',
-      metaFix: 'Corriger', metaFixRest: 'les problèmes',
-      metaMaintain: 'Maintenir', metaMaintainRest: 'sur le long terme',
+      "subtitle": "Ingénierie logicielle & services IA / ",
+      "titleAccent": "Je conçois, développe & livre",
+      "titleRest": "des logiciels qui tiennent en production.",
+      "desc1": "D'un",
+      "new_website": "cadrage technique",
+      "desc2": " à un",
+      "bug_fixes": "produit prêt pour la production",
+      "desc3": ", j'aide les fondateurs, petites équipes et agences à",
+      "maintain": "concevoir, automatiser & exploiter",
+      "desc4": "leurs logiciels, avec des workflows assistés par IA là où ils apportent une vraie valeur.",
+      "tags": [
+        "Logiciel & web",
+        "Architecture",
+        "IA & automatisation",
+        "Cloud & DevOps"
+      ],
+      "viewServices": "Voir les services",
+      "bookCall": "Réserver un échange",
+      "metaLaunch": "Concevoir",
+      "metaLaunchRest": "avant de construire",
+      "metaFix": "Construire",
+      "metaFixRest": "de bout en bout",
+      "metaMaintain": "Exploiter",
+      "metaMaintainRest": "en production"
     },
     services: {
       label: '/services', title: 'Des façons claires de travailler ensemble',
-      desc: 'Commencez petit (un correctif) ou lancez un projet complet (nouveau site). Tout est cadré clairement, sans surprise.',
+      desc: "Commencez par un cadrage, un correctif ou un projet complet. Tout est cadré clairement, sans surprise.",
       cards: [
-        { num: '01', title: 'Nouveau site ou refonte', pill: 'Création', body: "Pour quand votre site actuel semble vieux, hors-marque, ou que vous n'en avez pas encore.", items: ['Structure & mise en page adaptée à votre contenu', 'Design & développement (sans thème générique)', 'Performance & optimisation SEO de base', 'Support au lancement & transfert'], note: 'Portée typique : landing page / petit site marketing.' },
-        { num: '02', title: 'Debug & missions de sauvetage', pill: 'Corrections', body: 'Quelque chose est cassé ou lent ? J\'investigate, explique clairement, et corrige.', items: ['Mises en page cassées (souvent mobile)', 'Formulaires, paiement ou connexion qui échouent', 'Erreurs & crashs aléatoires', 'Ralentissements soudains après des mises à jour'], note: 'Commence généralement par un diagnostic + correction à prix fixe.' },
-        { num: '03', title: 'Maintenance & plans de suivi', pill: 'Continu', body: 'Pour les entreprises qui dépendent de leur site et veulent qu\'il reste en bonne santé.', items: ['Mises à jour régulières & correctifs de sécurité', 'Surveillance & alertes d\'erreur', 'Sauvegardes & plan de retour arrière', 'Petites modifications de contenu chaque mois'], note: 'Objectif : votre site reste stable en arrière-plan, sans effort.' },
-        { num: '04', title: 'Évolution & nouvelles fonctionnalités', pill: 'Croissance', body: 'Votre site fonctionne, mais vous voulez qu\'il fasse plus : meilleure UX, nouveaux parcours, intégrations.', items: ['Nouvelles pages, composants & mises en page', 'Intégrations (outils email, paiements, analytics)', 'Améliorations UX & restructuration de contenu', 'Petites expérimentations (tests A/B)'], note: 'Basé sur un projet ou des heures réservées mensuellement.' },
+        {
+          "num": "01",
+          "title": "Développement logiciel & web",
+          "pill": "Build",
+          "body": "Sites, applications, SaaS, API et outils internes, du prototype à la production.",
+          "items": [
+            "Nouveaux sites et refontes, sans thème générique",
+            "Applications web, SaaS et outils internes",
+            "API et intégrations tierces",
+            "Nouvelles fonctionnalités et améliorations UX sur un produit existant"
+          ],
+          "note": "Périmètre typique : landing page, site vitrine, MVP, outil d'administration."
+        },
+        {
+          "num": "02",
+          "title": "Architecture & conception de solutions",
+          "pill": "Design",
+          "body": "Transformer une idée ou un besoin métier en un projet techniquement solide et réalisable.",
+          "items": [
+            "Analyse des besoins et cadrage technique",
+            "Choix de stack avec compromis explicités",
+            "Architecture applicative et modélisation des données",
+            "Spécifications techniques et plan de livraison"
+          ],
+          "note": "Livrables : notes d'architecture, spécifications et plan d'implémentation."
+        },
+        {
+          "num": "03",
+          "title": "Intégration d'IA & automatisation de workflows",
+          "pill": "Automatiser",
+          "body": "Réduire le travail manuel répétitif et intégrer l'IA là où elle apporte une vraie valeur.",
+          "items": [
+            "Automatisation de processus et de workflows métier",
+            "Intégration de LLM dans votre produit ou vos outils internes",
+            "Traitement de documents et de données",
+            "Étapes de validation humaine et gestion des erreurs"
+          ],
+          "note": "Automatisation déterministe d'abord, agents IA seulement quand ils sont rentables."
+        },
+        {
+          "num": "04",
+          "title": "Développement agentique & workflows d'ingénierie",
+          "pill": "IA-dev",
+          "body": "Aider les petites équipes techniques à adopter les agents de codage avec une méthode structurée et reproductible.",
+          "items": [
+            "Workflow Spec-Driven Development",
+            "Configuration des agents de codage : instructions projet, skills, permissions",
+            "Règles de revue et de validation du code généré",
+            "Documentation et prise en main par l'équipe"
+          ],
+          "note": "Objectif : livrer plus vite sans perdre la maîtrise de la qualité."
+        },
+        {
+          "num": "05",
+          "title": "Cloud, DevOps & support en production",
+          "pill": "Run",
+          "body": "Mettre des applications en production et les garder en bonne santé.",
+          "items": [
+            "Docker, déploiement et CI/CD",
+            "Performance, cache et optimisation de base de données",
+            "Monitoring, sauvegardes et gestion d'incidents",
+            "Debug, mises à jour et maintenance à long terme"
+          ],
+          "note": "D'une intervention ponctuelle à un suivi mensuel."
+        }
       ],
     },
     process: {
       label: '/processus', title: 'Un flux de collaboration simple',
       desc: 'Pas de réunions sans fin. Un chemin clair de "nous avons un problème" à "ça se sent beaucoup mieux".',
       cards: [
-        { num: '01', title: 'Briefing', pill: '20–30 min', body: 'Vous partagez ce qui ne va pas ou ce que vous voulez lancer. Quelques questions clés révèlent les priorités & contraintes.' },
-        { num: '02', title: 'Plan & devis', pill: 'Cadrage', body: 'Je présente les options avec leurs compromis et un prix clair. Vous choisissez ce qui convient à votre stade actuel.' },
-        { num: '03', title: 'Construction & itération', pill: 'Exécution', body: 'Je travaille en étapes visibles (liens / mises à jour courtes) pour que vous puissiez réagir tôt et éviter les surprises.' },
-        { num: '04', title: 'Lancement & au-delà', pill: 'Suivi', body: 'On lance calmement, on corrige les derniers détails, et on continue optionnellement avec la maintenance ou des améliorations.' },
+        {
+          "num": "01",
+          "title": "Discovery",
+          "pill": "20–30 min",
+          "body": "Vous partagez le problème ou l'objectif. Quelques questions clés révèlent priorités, contraintes et risques."
+        },
+        {
+          "num": "02",
+          "title": "Conception & spécification",
+          "pill": "Cadrage",
+          "body": "Je présente les options avec leurs compromis, je définis le périmètre et les livrables, et je donne un prix clair."
+        },
+        {
+          "num": "03",
+          "title": "Construction & validation",
+          "pill": "Exécution",
+          "body": "Je construis par étapes visibles, avec tests et revue, pour que vous puissiez réagir tôt et éviter les surprises."
+        },
+        {
+          "num": "04",
+          "title": "Déploiement & exploitation",
+          "pill": "Suivi",
+          "body": "On livre calmement, on documente, et on poursuit éventuellement avec de la maintenance ou des évolutions."
+        }
       ],
     },
     contact: {
       label: '/contact', title: 'Dites-moi ce dont vous avez besoin',
       desc: 'Quelques paragraphes suffisent. Je répondrai avec des questions, une première direction et une fourchette de budget.',
       formTitle: 'Brief projet', formPill: 'Message',
-      fields: { name: 'Nom / entreprise', namePh: 'À qui dois-je répondre ?', email: 'Email', emailPh: 'vous@entreprise.com', type: 'De quoi avez-vous besoin ?', typePh: 'Nouveau site, debug, maintenance, évolution...', budget: 'Budget approximatif (optionnel)', budgetPh: 'ex. 500–1k, 1–3k, 5–10k, pas encore sûr', message: 'Détails du projet', messagePh: 'Dites-moi ce qui est cassé, ce que vous voulez changer, ou ce que vous voulez lancer.' },
+      fields: { name: 'Nom / entreprise', namePh: 'À qui dois-je répondre ?', email: 'Email', emailPh: 'vous@entreprise.com', type: 'De quoi avez-vous besoin ?', typePh: "Architecture, application, automatisation, workflows IA, cloud / DevOps...", budget: 'Budget approximatif (optionnel)', budgetPh: 'ex. 500–1k, 1–3k, 5–10k, pas encore sûr', message: 'Détails du projet', messagePh: "Dites-moi ce que vous voulez construire, automatiser ou corriger." },
       send: 'Envoyer le message', sending: 'Envoi en cours...', success: '✓ Message reçu. Je vous répondrai rapidement.', error: '✗ Quelque chose s\'est mal passé. Essayez d\'envoyer un email directement.',
       sideTitle: 'Signaux & liens', sidePill: 'Uplink',
       sideDesc: 'Remote-first. Async-friendly. Réponses rapides. Cadre clair. Lancements sereins.',
-      sideItems: ['Bonne adéquation : fondateurs solo, petites équipes, agences cherchant un dev supplémentaire.', 'Projets typiques : 1 à 8 semaines selon la portée.', 'Également disponible : support mensuel "on-call".'],
+      sideItems: ["Bon fit : fondateurs, petites équipes, agences et équipes techniques.", "Projets typiques : 1 à 8 semaines selon le périmètre.", "Également disponible : support mensuel et accompagnement technique."],
     },
     footer: 'Services',
-    terminalList: '[ new-site ] [ debug ] [ maintain ] [ evolve ]',
+    terminalList: "[ design ] [ build ] [ automate ] [ ai-dev ] [ run ]",
     terminalCommands: [
-      { input: 'new-site', output: ['→ site personnalisé ou refonte, sans thème générique.', 'comprend structure, design, développement et support au lancement.'] },
-      { input: 'debug',    output: ['→ investiguer & corriger les problèmes sur votre site.', 'idéal pour les mises en page cassées, pages lentes, formulaires défaillants.'] },
-      { input: 'maintain', output: ['→ mises à jour continues, sauvegardes et surveillance.', 'votre site reste stable et sécurisé en arrière-plan.'] },
-      { input: 'evolve',   output: ['→ nouvelles fonctionnalités, améliorations UX & expérimentations.', 'votre site grandit avec votre activité plutôt que de repartir de zéro.'] },
+      {
+        "input": "design",
+        "output": [
+          "→ besoins, choix de stack et architecture, avec compromis.",
+          "vous obtenez specs et plan de livraison avant la première ligne de code."
+        ]
+      },
+      {
+        "input": "build",
+        "output": [
+          "→ sites, applications, SaaS, API et outils internes.",
+          "du prototype à la production, avec tests et passation."
+        ]
+      },
+      {
+        "input": "automate",
+        "output": [
+          "→ workflows automatisés, LLM intégrés là où ils apportent de la valeur.",
+          "avec validation humaine et gestion des erreurs."
+        ]
+      },
+      {
+        "input": "ai-dev",
+        "output": [
+          "→ workflow spec-driven et agents de codage configurés pour votre équipe.",
+          "conventions communes, règles de revue et documentation."
+        ]
+      },
+      {
+        "input": "run",
+        "output": [
+          "→ Docker, déploiement, CI/CD, monitoring et sauvegardes.",
+          "plus performance, debug et maintenance à long terme."
+        ]
+      }
     ],
+    hints: [{"cmd": "design", "text": "architecture & specs"}, {"cmd": "build", "text": "apps & SaaS"}, {"cmd": "automate", "text": "workflows & IA"}, {"cmd": "ai-dev", "text": "workflows agentiques"}, {"cmd": "run", "text": "cloud & support"}],
   },
   es: {
-    description: 'Servicios de desarrollo web freelance: nuevos sitios, corrección de errores, planes de mantenimiento y evolución continua.',
+    description: "Servicios de ingeniería de software: arquitectura y diseño de soluciones, aplicaciones y SaaS, integración de IA y automatización de flujos de trabajo, desarrollo agéntico, cloud y soporte en producción.",
     nav: { services: 'Servicios', process: 'Proceso', contact: 'Contacto', startProject: 'Iniciar proyecto' },
     hero: {
-      subtitle: 'Desarrollador Web Freelance / Estudio de Servicios',
-      titleAccent: 'Creo, corrijo & hago evolucionar',
-      titleRest: 'sitios que convierten.',
-      desc1: '¿Necesitas un', new_website: 'nuevo sitio web', desc2: ', correcciones urgentes de', bug_fixes: 'errores', desc3: ', o un dev para',
-      maintain: 'mantener & mejorar', desc4: 'lo que ya tienes? Ayudo a pequeñas empresas, fundadores independientes y agencias a mantener sus sitios rápidos, estables y efectivos.',
-      tags: ['Creación de sitios', 'Debug & rescate', 'Planes de mantenimiento', 'Evolución continua'],
-      viewServices: 'Ver servicios', bookCall: 'Reservar una llamada',
-      metaLaunch: 'Lanzar', metaLaunchRest: 'nuevos sitios',
-      metaFix: 'Corregir', metaFixRest: 'los problemas',
-      metaMaintain: 'Mantener', metaMaintainRest: 'a largo plazo',
+      "subtitle": "Ingeniería de software y servicios de IA / ",
+      "titleAccent": "Diseño, desarrollo y entrego",
+      "titleRest": "software que resiste en producción.",
+      "desc1": "Desde un",
+      "new_website": "planteamiento técnico",
+      "desc2": " hasta un",
+      "bug_fixes": "producto listo para producción",
+      "desc3": ", ayudo a fundadores, equipos pequeños y agencias a",
+      "maintain": "diseñar, automatizar y operar",
+      "desc4": "su software, con flujos asistidos por IA donde realmente aportan valor.",
+      "tags": [
+        "Software y web",
+        "Arquitectura",
+        "IA y automatización",
+        "Cloud y DevOps"
+      ],
+      "viewServices": "Ver servicios",
+      "bookCall": "Reservar una llamada",
+      "metaLaunch": "Diseñar",
+      "metaLaunchRest": "antes de construir",
+      "metaFix": "Construir",
+      "metaFixRest": "de principio a fin",
+      "metaMaintain": "Operar",
+      "metaMaintainRest": "en producción"
     },
     services: {
       label: '/servicios', title: 'Formas claras de trabajar juntos',
-      desc: 'Empieza pequeño (un arreglo) o construye completo (nuevo sitio). Todo está bien definido para que nunca haya sorpresas.',
+      desc: "Empieza con un análisis, una corrección o un proyecto completo. Todo está bien definido para que nunca haya sorpresas.",
       cards: [
-        { num: '01', title: 'Nuevo sitio web o rediseño', pill: 'Creación', body: 'Para cuando tu sitio actual se siente antiguo, fuera de marca, o aún no tienes uno.', items: ['Estructura & maquetación adaptada a tu contenido', 'Diseño & desarrollo (sin tema genérico)', 'Rendimiento & revisión SEO básica', 'Soporte en el lanzamiento & traspaso'], note: 'Alcance típico: landing page / pequeño sitio de marketing.' },
-        { num: '02', title: 'Debug & misiones de rescate', pill: 'Correcciones', body: '¿Algo está roto o lento? Investigo, explico claramente y lo corrijo.', items: ['Layouts rotos (frecuentemente solo en móvil)', 'Formularios, checkout o login fallando', 'Errores & crashes aleatorios', 'Ralentizaciones repentinas tras actualizaciones'], note: 'Normalmente comienza con un diagnóstico + corrección a precio fijo.' },
-        { num: '03', title: 'Mantenimiento & planes de cuidado', pill: 'Continuo', body: 'Para empresas que dependen de su sitio web y quieren que se mantenga en buen estado.', items: ['Actualizaciones regulares & parches de seguridad', 'Monitoreo & alertas de error', 'Copias de seguridad & plan de reversión', 'Pequeñas ediciones de contenido cada mes'], note: 'Objetivo: tu sitio se mantiene estable en segundo plano sin esfuerzo.' },
-        { num: '04', title: 'Evolución & nuevas funcionalidades', pill: 'Crecimiento', body: 'Tu sitio funciona, pero quieres que haga más: mejor UX, nuevos flujos, integraciones.', items: ['Nuevas páginas, componentes & maquetaciones', 'Integraciones (herramientas de email, pagos, analytics)', 'Mejoras de UX & reestructuración de contenido', 'Pequeños experimentos (pruebas A/B)'], note: 'Basado en proyecto o horas reservadas mensualmente.' },
+        {
+          "num": "01",
+          "title": "Desarrollo de software y web",
+          "pill": "Build",
+          "body": "Sitios, aplicaciones, SaaS, APIs y herramientas internas, del prototipo a producción.",
+          "items": [
+            "Nuevos sitios y rediseños, sin tema genérico",
+            "Aplicaciones web, SaaS y herramientas internas",
+            "APIs e integraciones de terceros",
+            "Nuevas funcionalidades y mejoras UX en un producto existente"
+          ],
+          "note": "Alcance típico: landing page, sitio corporativo, MVP, herramienta de administración."
+        },
+        {
+          "num": "02",
+          "title": "Arquitectura y diseño de soluciones",
+          "pill": "Design",
+          "body": "Convertir una idea o una necesidad de negocio en un proyecto técnicamente sólido y realizable.",
+          "items": [
+            "Análisis de requisitos y alcance técnico",
+            "Elección de stack con compromisos explícitos",
+            "Arquitectura de aplicación y modelado de datos",
+            "Especificaciones técnicas y plan de entrega"
+          ],
+          "note": "Entregables: notas de arquitectura, especificaciones y plan de implementación."
+        },
+        {
+          "num": "03",
+          "title": "Integración de IA y automatización de flujos",
+          "pill": "Automatizar",
+          "body": "Reducir el trabajo manual repetitivo e integrar la IA donde aporta valor real.",
+          "items": [
+            "Automatización de procesos y flujos de negocio",
+            "Integración de LLM en tu producto o herramientas internas",
+            "Procesamiento de documentos y datos",
+            "Pasos de validación humana y gestión de errores"
+          ],
+          "note": "Automatización determinista primero, agentes de IA solo donde compensan."
+        },
+        {
+          "num": "04",
+          "title": "Desarrollo agéntico y flujos de ingeniería",
+          "pill": "IA-dev",
+          "body": "Ayudar a equipos técnicos pequeños a adoptar agentes de código con un método estructurado y repetible.",
+          "items": [
+            "Flujo de Spec-Driven Development",
+            "Configuración de agentes de código: instrucciones de proyecto, skills, permisos",
+            "Reglas de revisión y validación del código generado",
+            "Documentación e incorporación del equipo"
+          ],
+          "note": "Objetivo: entregar más rápido sin perder el control de la calidad."
+        },
+        {
+          "num": "05",
+          "title": "Cloud, DevOps y soporte en producción",
+          "pill": "Run",
+          "body": "Poner aplicaciones en producción y mantenerlas sanas.",
+          "items": [
+            "Docker, despliegue y CI/CD",
+            "Rendimiento, caché y optimización de bases de datos",
+            "Monitoreo, copias de seguridad y gestión de incidentes",
+            "Depuración, actualizaciones y mantenimiento a largo plazo"
+          ],
+          "note": "De una intervención puntual a un plan de seguimiento mensual."
+        }
       ],
     },
     process: {
       label: '/proceso', title: 'Flujo de colaboración simple',
       desc: 'Sin reuniones interminables. Un camino claro de "tenemos un problema" a "esto se siente mucho mejor".',
       cards: [
-        { num: '01', title: 'Briefing', pill: '20–30 min', body: 'Compartes qué está mal o qué quieres lanzar. Unas pocas preguntas clave revelan prioridades & restricciones.' },
-        { num: '02', title: 'Plan & presupuesto', pill: 'Alcance', body: 'Presento opciones con sus compensaciones y un precio claro. Tú eliges lo que encaja en tu etapa actual.' },
-        { num: '03', title: 'Construcción & iteración', pill: 'Ejecución', body: 'Trabajo en pasos visibles (enlaces / actualizaciones breves) para que puedas reaccionar pronto y evitar sorpresas.' },
-        { num: '04', title: 'Lanzamiento & más allá', pill: 'Seguimiento', body: 'Lanzamos con calma, corregimos los últimos detalles y opcionalmente continuamos con mantenimiento o mejoras.' },
+        {
+          "num": "01",
+          "title": "Discovery",
+          "pill": "20–30 min",
+          "body": "Compartes el problema o el objetivo. Unas pocas preguntas clave revelan prioridades, restricciones y riesgos."
+        },
+        {
+          "num": "02",
+          "title": "Diseño y especificación",
+          "pill": "Alcance",
+          "body": "Presento opciones con sus compromisos, defino el alcance y los entregables, y doy un precio claro."
+        },
+        {
+          "num": "03",
+          "title": "Construcción y validación",
+          "pill": "Ejecución",
+          "body": "Construyo en pasos visibles, con pruebas y revisión, para que puedas reaccionar pronto y evitar sorpresas."
+        },
+        {
+          "num": "04",
+          "title": "Despliegue y operación",
+          "pill": "Seguimiento",
+          "body": "Lanzamos con calma, documentamos y, opcionalmente, continuamos con mantenimiento o mejoras."
+        }
       ],
     },
     contact: {
       label: '/contacto', title: '¿Qué necesitas?',
       desc: 'Un par de párrafos son suficientes. Responderé con preguntas, una primera dirección y un rango de presupuesto aproximado.',
       formTitle: 'Brief del proyecto', formPill: 'Mensaje',
-      fields: { name: 'Nombre / empresa', namePh: '¿A quién debo responder?', email: 'Email', emailPh: 'tu@empresa.com', type: '¿Qué necesitas?', typePh: 'Nuevo sitio, debug, mantenimiento, evolución...', budget: 'Presupuesto aproximado (opcional)', budgetPh: 'ej. 500–1k, 1–3k, 5–10k, aún no lo sé', message: 'Detalles del proyecto', messagePh: 'Cuéntame qué está roto, qué quieres cambiar, o qué quieres lanzar.' },
+      fields: { name: 'Nombre / empresa', namePh: '¿A quién debo responder?', email: 'Email', emailPh: 'tu@empresa.com', type: '¿Qué necesitas?', typePh: "Arquitectura, aplicación, automatización, flujos de IA, cloud / DevOps...", budget: 'Presupuesto aproximado (opcional)', budgetPh: 'ej. 500–1k, 1–3k, 5–10k, aún no lo sé', message: 'Detalles del proyecto', messagePh: "Cuéntame qué quieres construir, automatizar o corregir." },
       send: 'Enviar mensaje', sending: 'Enviando...', success: '✓ Mensaje recibido. Te responderé en breve.', error: '✗ Algo salió mal. Intenta enviar un email directamente.',
       sideTitle: 'Señales & enlaces', sidePill: 'Uplink',
       sideDesc: 'Remote-first. Async-friendly. Respuestas rápidas. Alcance claro. Lanzamientos tranquilos.',
-      sideItems: ['Buen encaje: fundadores independientes, equipos pequeños, agencias que necesitan un dev extra.', 'Proyectos típicos: 1 a 8 semanas según el alcance.', 'También disponible: soporte mensual "on-call".'],
+      sideItems: ["Buen encaje: fundadores, equipos pequeños, agencias y equipos de ingeniería.", "Proyectos típicos: 1 a 8 semanas según el alcance.", "También disponible: soporte mensual y acompañamiento técnico."],
     },
     footer: 'Servicios',
-    terminalList: '[ new-site ] [ debug ] [ maintain ] [ evolve ]',
+    terminalList: "[ design ] [ build ] [ automate ] [ ai-dev ] [ run ]",
     terminalCommands: [
-      { input: 'new-site', output: ['→ sitio personalizado o rediseño, sin plantilla genérica.', 'incluye estructura, diseño, desarrollo y soporte en el lanzamiento.'] },
-      { input: 'debug',    output: ['→ investigar & corregir problemas en tu sitio existente.', 'ideal para layouts rotos, páginas lentas, formularios fallando.'] },
-      { input: 'maintain', output: ['→ actualizaciones continuas, copias de seguridad y monitoreo.', 'tu sitio se mantiene estable y seguro en segundo plano.'] },
-      { input: 'evolve',   output: ['→ nuevas funcionalidades, mejoras UX & experimentos.', 'tu sitio crece con tu negocio en lugar de empezar desde cero.'] },
+      {
+        "input": "design",
+        "output": [
+          "→ requisitos, elección de stack y arquitectura, con compromisos.",
+          "obtienes especificaciones y plan de entrega antes de escribir código."
+        ]
+      },
+      {
+        "input": "build",
+        "output": [
+          "→ sitios, aplicaciones, SaaS, APIs y herramientas internas.",
+          "del prototipo a producción, con pruebas y traspaso."
+        ]
+      },
+      {
+        "input": "automate",
+        "output": [
+          "→ flujos automatizados, LLM integrados donde aportan valor.",
+          "con validación humana y gestión de errores."
+        ]
+      },
+      {
+        "input": "ai-dev",
+        "output": [
+          "→ flujo spec-driven y agentes de código configurados para tu equipo.",
+          "convenciones comunes, reglas de revisión y documentación."
+        ]
+      },
+      {
+        "input": "run",
+        "output": [
+          "→ Docker, despliegue, CI/CD, monitoreo y copias de seguridad.",
+          "además de rendimiento, depuración y mantenimiento a largo plazo."
+        ]
+      }
     ],
+    hints: [{"cmd": "design", "text": "arquitectura y specs"}, {"cmd": "build", "text": "apps y SaaS"}, {"cmd": "automate", "text": "flujos e IA"}, {"cmd": "ai-dev", "text": "flujos agénticos"}, {"cmd": "run", "text": "cloud y soporte"}],
   },
 };
 
@@ -192,7 +573,7 @@ const langLabels: Record<string, { label: string; flag: string }> = {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Services - {personalInfo.name}</title>
+  <title>Services - {personalInfo.name} - {personalInfo.title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -944,10 +1325,7 @@ const langLabels: Record<string, { label: string; flag: string }> = {
               <span class="terminal-cursor" aria-hidden="true"></span>
             </div>
             <div class="terminal-footer-hints">
-              <span class="hint-pill"><code>new-site</code> → website / redesign</span>
-              <span class="hint-pill"><code>debug</code> → fixes &amp; issues</span>
-              <span class="hint-pill"><code>maintain</code> → care plans</span>
-              <span class="hint-pill"><code>evolve</code> → new features</span>
+              {t.hints.map((hint: any) => <span class="hint-pill"><code>{hint.cmd}</code> → {hint.text}</span>)}
             </div>
           </div>
         </div>

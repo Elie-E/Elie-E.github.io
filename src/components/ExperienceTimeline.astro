@@ -1,5 +1,5 @@
 ---
-import { getExperiences, getExperiencesDev } from '../data';
+import { getExperiencesDev } from '../data';
 
 export interface Props {
   lang: string;
@@ -12,7 +12,7 @@ const experiences = getExperiencesDev(lang);
 const translations = {
   en: {
     title: 'Professional Experience',
-    subtitle: 'A practical path to full-stack development',
+    subtitle: 'From project delivery to production engineering',
     labels: {
       duration: 'Duration',
       type: 'Type',
@@ -29,9 +29,9 @@ const translations = {
     },
     present: 'Present',
     summary: {
-      title: 'A business-oriented full-stack developer',
-      description: 'I bring together 4+ years of professional web development experience with a previous background in project management, team coordination and entrepreneurship.',
-      skills: ['Full-Stack Development', 'Project Management', 'Team Coordination', 'Business Understanding']
+      title: 'From business needs to production',
+      description: 'Close to 5 years of software engineering, on top of a background in project management, team coordination and entrepreneurship.',
+      skills: ['Full-Stack Development', 'Architecture & Technical Decisions', 'Cloud & Production', 'End-to-End Ownership']
     }
   },
   fr: {
@@ -53,9 +53,9 @@ const translations = {
     },
     present: 'Présent',
     summary: {
-      title: 'Un développeur full-stack orienté business',
-      description: 'Je combine plus de 4 ans d\'expérience en développement web avec un parcours en gestion de projet, management d\'équipe et entrepreneuriat.',
-      skills: ['Développement Full-Stack', 'Gestion de Projet', 'Coordination d\'Équipe', 'Compréhension Métier']
+      title: 'Du besoin métier à la production',
+      description: 'Près de 5 ans en ingénierie logicielle, après un parcours en gestion de projet, coordination d\'équipe et entrepreneuriat.',
+      skills: ['Développement Full-Stack', 'Architecture & choix techniques', 'Cloud & production', 'Responsabilité de bout en bout']
     }
   },
   es: {
@@ -77,9 +77,9 @@ const translations = {
     },
     present: 'Presente',
     summary: {
-      title: 'Un desarrollador full-stack orientado al negocio',
-      description: 'Combino más de 4 años de experiencia en desarrollo web profesional con un historial en gestión de proyectos, coordinación de equipos y emprendimiento.',
-      skills: ['Desarrollo Full-Stack', 'Gestión de Proyectos', 'Coordinación de Equipos', 'Comprensión del Negocio']
+      title: 'De la necesidad de negocio a producción',
+      description: 'Casi 5 años de ingeniería de software, tras una trayectoria en gestión de proyectos, coordinación de equipos y emprendimiento.',
+      skills: ['Desarrollo Full-Stack', 'Arquitectura y decisiones técnicas', 'Cloud y producción', 'Responsabilidad de principio a fin']
     }
   }
 };

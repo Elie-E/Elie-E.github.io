@@ -1,6 +1,9 @@
 ---
+// ATS-friendly print version: single column, standard section titles, real text and real URLs,
+// no tables, no icons carrying information. Fed by the same data as the web resume.
+// Rendered to PDF at build time by scripts/generate-pdf.mjs (output: /cv/alban-cv-{lang}.pdf).
 import PrintLayout from '../../layouts/PrintLayout.astro';
-import { getPersonalInfo, getExperiences, getEducation, getSkillsData, formatDate } from '../../data';
+import { getPersonalInfo, getExperiencesDev, getBackgroundExperiences, getEducation, formatDate, getResumeSummary, getSkillGroups, getResumeProjects, getCertifications, getResumeLabels } from '../../data';
 import { languages } from '../../types';
 
 export function getStaticPaths() {
@@ -12,298 +15,138 @@ export function getStaticPaths() {
 const lang = Astro.params.lang || 'fr';
 
 const personalInfo = getPersonalInfo(lang);
-const experiences = getExperiences(lang);
+const experiences = getExperiencesDev(lang);
+const earlier = getBackgroundExperiences(lang);
 const education = getEducation(lang);
-const skills = getSkillsData();
+const summary = getResumeSummary(lang);
+const skillGroups = getSkillGroups(lang);
+const projects = getResumeProjects(lang);
+const certifications = getCertifications(lang);
+const labels = getResumeLabels(lang);
 
-const translations = {
-  fr: {
-    resume: 'CV',
-    summary: 'Profil',
-    experience: 'Expérience professionnelle',
-    education: 'Formation',
-    skills: 'Compétences',
-    languages: 'Langues',
-    certifications: 'Certifications',
-    present: "Aujourd'hui",
-    save: 'Télécharger en PDF',
-    saveHint: 'Dans le panneau qui s\'ouvre → désactiver "En-têtes et pieds de page", puis choisir "Enregistrer"',
-    stack: 'Stack'
-  },
-  en: {
-    resume: 'Resume',
-    summary: 'Profile',
-    experience: 'Professional Experience',
-    education: 'Education',
-    skills: 'Skills',
-    languages: 'Languages',
-    certifications: 'Certifications',
-    present: 'Present',
-    save: 'Download as PDF',
-    saveHint: 'In the panel that opens → turn off "Headers and footers", then select "Save"',
-    stack: 'Stack'
-  },
-  es: {
-    resume: 'Currículum',
-    summary: 'Perfil',
-    experience: 'Experiencia profesional',
-    education: 'Educación',
-    skills: 'Habilidades',
-    languages: 'Idiomas',
-    certifications: 'Certificaciones',
-    present: 'Hoy',
-    save: 'Descargar PDF',
-    saveHint: 'En el panel que se abre → desactiva "Encabezados y pies de página" y luego selecciona "Guardar"',
-    stack: 'Stack'
-  }
+const ui: Record<string, { resume: string; back: string; print: string; env: string; location: string }> = {
+  fr: { resume: 'CV', back: '← CV web', print: 'Imprimer / enregistrer en PDF', env: 'Environnement', location: 'Localisation' },
+  en: { resume: 'Resume', back: '← Web resume', print: 'Print / save as PDF', env: 'Environment', location: 'Location' },
+  es: { resume: 'Currículum', back: '← CV web', print: 'Imprimir / guardar como PDF', env: 'Entorno', location: 'Ubicación' },
 };
-
-const t = translations[lang as keyof typeof translations] ?? translations.en;
-
-// Short bios dedicated to the print version (not touching shared data)
-const printBio: Record<string, string> = {
-  fr: "Développeur full-stack avec près de 5 ans d'expérience dans le développement, la modernisation et la maintenance d'applications web en production. Autonome sur l'ensemble du cycle de développement, du recueil du besoin au déploiement. J'intègre le développement assisté par IA à mon workflow pour accélérer la livraison sans compromis sur la qualité. Mon parcours en e-commerce, gestion de projet et entrepreneuriat m'apporte une approche pragmatique, orientée métier et utilisateur.",
-  en: "Full-stack developer with close to 5 years of experience building, modernising and maintaining production web applications. Autonomous across the full development lifecycle, from requirements to deployment. I integrate AI-assisted development into my workflow to speed up delivery without compromising on quality. Background in e-commerce, project management and entrepreneurship brings a pragmatic, business-focused approach.",
-  es: "Desarrollador full-stack con casi 5 años de experiencia desarrollando, modernizando y manteniendo aplicaciones web en producción. Autónomo en todo el ciclo de desarrollo, desde los requisitos hasta el despliegue. Integro el desarrollo asistido por IA en mi flujo de trabajo para acelerar la entrega sin comprometer la calidad. Mi experiencia en e-commerce, gestión de proyectos y emprendimiento aporta un enfoque pragmático orientado al negocio.",
-};
-
-// Short achievements per experience, per lang — dedicated to the print CV
-const printAchievements: Record<string, Record<string, string[]>> = {
-  fr: {
-    Advercity: [
-      `Développement et maintenance d'applications en PHP natif, Laravel, Symfony et Angular.`,
-      `Développement de fonctionnalités back-end et front-end : logique métier, gestion de données, formulaires et interfaces d'administration.`,
-      `Modernisation de projets legacy : migrations PHP, améliorations d'architecture et conteneurisation Docker.`,
-      `Optimisation des performances : requêtes SQL, traitements applicatifs et temps de chargement.`,
-      `Mise en place de cache avec Memcached, Varnish, Cloudflare et diffusion AWS CloudFront.`,
-      `Automatisation de tâches de collecte et de traitement de données avec Python et JavaScript.`,
-      `Monitoring et résolution d'incidents sur des applications hébergées sur AWS.`,
-    ],
-    Nateev: [
-      `Pilotage de plusieurs projets e-commerce, du recueil du besoin à la livraison.`,
-      `Coordination entre clients, développeurs, designers et équipes SEO.`,
-      `Développement et correction d'interfaces avec JavaScript, jQuery, HTML et Sass.`,
-      `Maintenance sous CodeIgniter 3, correction d'anomalies et recettes avant mise en production.`,
-    ],
-    'El Viaje - Mexico': [
-      `Création et gestion d'un restaurant : opérations quotidiennes, équipes et expérience client.`,
-    ],
-    'Ong Conseil': [
-      `Management d'équipes de fundraiseurs, formation et atteinte des objectifs.`,
-    ],
-  },
-  en: {
-    Advercity: [
-      'Maintenance and development of applications in native PHP, Laravel, Symfony and Angular.',
-      'Back-end and front-end features: business logic, data management, forms and admin interfaces.',
-      'Legacy modernisation: PHP migrations, architecture improvements, Docker containerisation.',
-      'Performance optimisation: SQL queries, application processing and page load times.',
-      'Caching with Memcached, Varnish, Cloudflare and static delivery via AWS CloudFront.',
-      'Python and JavaScript scripts to automate data collection and processing tasks.',
-      'Monitoring and incident resolution for applications hosted on AWS.',
-    ],
-    Nateev: [
-      'Led several e-commerce projects from requirements to delivery.',
-      'Coordination between clients, developers, designers and SEO teams.',
-      'Front-end development and bug fixing with JavaScript, jQuery, HTML and Sass.',
-      'Maintenance on CodeIgniter 3 sites and acceptance testing before releases.',
-    ],
-    'El Viaje - Mexico': [
-      'Founded and managed a restaurant: daily operations, team management and customer experience.',
-    ],
-    'Ong Conseil': [
-      'Managed and trained teams of street fundraisers, hitting financial targets.',
-    ],
-  },
-  es: {
-    Advercity: [
-      'Mantenimiento y desarrollo de aplicaciones en PHP nativo, Laravel, Symfony y Angular.',
-      'Funcionalidades back-end y front-end: lógica de negocio, gestión de datos, formularios e interfaces de administración.',
-      'Modernización de proyectos legacy: migraciones PHP, mejoras de arquitectura, contenedorización Docker.',
-      'Optimización de rendimiento: consultas SQL, procesamiento de aplicaciones y tiempos de carga.',
-      'Caché con Memcached, Varnish, Cloudflare y distribución estática mediante AWS CloudFront.',
-      'Scripts Python y JavaScript para automatizar tareas de recolección y procesamiento de datos.',
-      'Monitoreo y resolución de incidentes en aplicaciones alojadas en AWS.',
-    ],
-    Nateev: [
-      'Gestión de varios proyectos e-commerce desde los requisitos hasta la entrega.',
-      'Coordinación entre clientes, desarrolladores, diseñadores y equipos SEO.',
-      'Desarrollo front-end y corrección de bugs con JavaScript, jQuery, HTML y Sass.',
-      'Mantenimiento en sitios CodeIgniter 3 y pruebas de aceptación antes de los lanzamientos.',
-    ],
-    'El Viaje - Mexico': [
-      'Fundé y gestioné un restaurante: operaciones diarias, gestión de equipos y experiencia del cliente.',
-    ],
-    'Ong Conseil': [
-      'Gestión y formación de equipos de captadores de fondos, alcanzando los objetivos financieros.',
-    ],
-  },
-};
+const t = ui[lang] ?? ui.en;
+const stripProtocol = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
 
-<PrintLayout title={`${t.resume} - ${personalInfo.name}`} lang={lang}>
+<PrintLayout title={`${t.resume} - ${personalInfo.name} - ${personalInfo.title}`} lang={lang}>
 
   <!-- Action bar (hidden on print) -->
   <div class="actions no-print">
-    <button type="button" class="back-link" onclick="window.close()">← CV web</button>
-    <div class="save-group">
-      <button type="button" onclick="window.print()">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
-        </svg>
-        {t.save}
-      </button>
-      <p class="save-hint">{t.saveHint}</p>
-    </div>
+    <a class="back-link" href={`/${lang}/resume/`}>{t.back}</a>
+    <button type="button" onclick="window.print()">{t.print}</button>
   </div>
 
   <main class="print-page">
 
     <!-- ── HEADER ── -->
     <header class="resume-header">
-      <div class="header-left">
-        <h1>{personalInfo.name}</h1>
-        <p class="job-title">{personalInfo.title}</p>
-        <p class="subtitle">{personalInfo.subtitle}</p>
-      </div>
-      <div class="contact">
-        <p>{personalInfo.location}</p>
-        {personalInfo.email && <p>{personalInfo.email}</p>}
-        {personalInfo.linkedin && (
-          <p>{personalInfo.linkedin.replace('https://', '')}</p>
-        )}
-        {personalInfo.website && (
-          <p>{personalInfo.website.replace('https://', '')}</p>
-        )}
-      </div>
+      <h1>{personalInfo.name}</h1>
+      <p class="job-title">{personalInfo.title}</p>
+      <p class="subtitle">{personalInfo.subtitle}</p>
+      <p class="contact">
+        {[
+          `${t.location}: ${personalInfo.location}`,
+          personalInfo.email ? `Email: ${personalInfo.email}` : '',
+          `LinkedIn: ${stripProtocol(personalInfo.linkedin)}`,
+          `GitHub: ${stripProtocol(personalInfo.github)}`,
+          `Web: ${stripProtocol(personalInfo.website)}`,
+        ].filter(Boolean).join('  |  ')}
+      </p>
     </header>
 
     <!-- ── SUMMARY ── -->
     <section class="summary">
-      <h2>{t.summary}</h2>
-      <p>{printBio[lang] ?? printBio.en}</p>
+      <h2>{labels.summary}</h2>
+      {summary.map(paragraph => <p>{paragraph}</p>)}
     </section>
 
-    <!-- ── MAIN GRID ── -->
-    <div class="resume-grid">
+    <!-- ── SKILLS ── -->
+    <section>
+      <h2>{labels.skills}</h2>
+      {skillGroups.map(group => (
+        <p class="skill-line">
+          <strong>{group.label} :</strong> {group.items.join(', ')}{group.tools ? ` — ${labels.tools} : ${group.tools.join(', ')}` : ''}
+        </p>
+      ))}
+    </section>
 
-      <!-- LEFT: Experience -->
-      <div class="main-column">
-        <section>
-          <h2>{t.experience}</h2>
-          <div class="experience-list">
-            {experiences.map((exp, idx) => {
-              const startDate = formatDate(exp.startDate, lang);
-              const endDate = exp.endDate ? formatDate(exp.endDate, lang) : t.present;
-              const achievements = printAchievements[lang]?.[exp.company]
-                ?? printAchievements['fr']?.[exp.company]
-                ?? exp.achievements;
-              return (
-                <article class={`experience${idx > 0 ? ' experience--separator' : ''}`}>
-                  <div class="experience-heading">
-                    <div>
-                      <h3>{exp.position}</h3>
-                      <p class="company">{exp.company}{exp.location ? ` · ${exp.location}` : ''}</p>
-                    </div>
-                    <p class="period">{startDate} – {endDate}</p>
-                  </div>
-
-                  {achievements && achievements.length > 0 && (
-                    <ul class="achievement-list">
-                      {achievements.map(achievement => (
-                        <li>{achievement}</li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {exp.technologies && exp.technologies.length > 0 && (
-                    <div class="tech-tags">
-                      {exp.technologies.map(tech => (
-                        <span class="tech-tag">{tech}&nbsp;</span>
-                      ))}
-                    </div>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-        </section>
-      </div>
-
-      <!-- RIGHT: Skills, Education, Languages, Certifications -->
-      <aside class="side-column">
-
-        <!-- Skills first -->
-        <section>
-          <h2>{t.skills}</h2>
-          <div class="skills-group">
-            <p class="skill-label">Backend</p>
-            <p class="skill-tags">{skills.backend.join(' · ')}</p>
-          </div>
-          <div class="skills-group">
-            <p class="skill-label">Frontend</p>
-            <p class="skill-tags">{skills.frontend.join(' · ')}</p>
-          </div>
-          <div class="skills-group">
-            <p class="skill-label">Databases</p>
-            <p class="skill-tags">{skills.databases.join(' · ')}</p>
-          </div>
-          <div class="skills-group">
-            <p class="skill-label">DevOps</p>
-            <p class="skill-tags">{skills.devops.join(' · ')}</p>
-          </div>
-          <div class="skills-group">
-            <p class="skill-label">Automation & AI</p>
-            <p class="skill-tags">{[...skills.automation, ...skills.aiAssisted].join(' · ')}</p>
-          </div>
-          <div class="skills-group">
-            <p class="skill-label">Mobile</p>
-            <p class="skill-tags">{skills.mobile.join(' · ')}</p>
-          </div>
-        </section>
-
-        <!-- Education below skills -->
-        <section>
-          <h2>{t.education}</h2>
-          {education.map(edu => (
-            <article class="education">
-              <h3>{edu.title}</h3>
-              {edu.subtitle && <p class="edu-subtitle">{edu.subtitle}</p>}
-              <p class="company">{edu.institution}</p>
-              {edu.location && <p class="edu-location">{edu.location}</p>}
-              <p class="period">{edu.startDate}{edu.endDate ? ` – ${edu.endDate}` : ''}</p>
-              {edu.grade && <p class="period">Note : {edu.grade}</p>}
-            </article>
+    <!-- ── EXPERIENCE ── -->
+    <section>
+      <h2>{labels.experience}</h2>
+      {experiences.map(exp => (
+        <article class="experience">
+          <h3>{exp.position} — {exp.company}</h3>
+          <p class="meta">{formatDate(exp.startDate, lang)} – {exp.endDate ? formatDate(exp.endDate, lang) : labels.present} · {exp.location}</p>
+          <p class="description">{exp.description}</p>
+          {exp.sections && exp.sections.map(section => (
+            <>
+              <h4>{section.title}</h4>
+              <ul>
+                {section.items.map(item => <li>{item}</li>)}
+              </ul>
+            </>
           ))}
-        </section>
-
-        <section>
-          <h2>{t.languages}</h2>
-          <ul class="simple-list">
-            {personalInfo.languages.map(language => (
-              <li>{language}</li>
-            ))}
-          </ul>
-        </section>
-
-        {personalInfo.certifications && personalInfo.certifications.length > 0 && (
-          <section>
-            <h2>{t.certifications}</h2>
-            <ul class="simple-list">
-              {personalInfo.certifications.map(cert => (
-                <li>
-                  {cert.url
-                    ? <a href={cert.url} target="_blank" rel="noopener noreferrer">{cert.label}</a>
-                    : cert.label
-                  }
-                </li>
-              ))}
+          {exp.achievements && exp.achievements.length > 0 && (
+            <ul>
+              {exp.achievements.map(item => <li>{item}</li>)}
             </ul>
-          </section>
-        )}
+          )}
+          {exp.technologies.length > 0 && (
+            <p class="env"><strong>{t.env} :</strong> {exp.technologies.join(', ')}</p>
+          )}
+        </article>
+      ))}
+    </section>
 
-      </aside>
-    </div>
+    <!-- ── EARLIER CAREER ── -->
+    <section>
+      <h2>{labels.earlierCareer}</h2>
+      {earlier.map(exp => (
+        <p class="compact">
+          <strong>{exp.position} — {exp.company}</strong> ({formatDate(exp.startDate, lang)} – {exp.endDate ? formatDate(exp.endDate, lang) : labels.present}) : {exp.description}
+        </p>
+      ))}
+    </section>
+
+    <!-- ── PROJECTS ── -->
+    <section>
+      <h2>{labels.projects}</h2>
+      {projects.map(project => (
+        <p class="compact">
+          <strong>{project.name}</strong> ({project.tag}, {stripProtocol(project.url)}) : {project.description} {project.stack.join(', ')}.
+        </p>
+      ))}
+    </section>
+
+    <!-- ── EDUCATION ── -->
+    <section>
+      <h2>{labels.education}</h2>
+      {education.map(edu => (
+        <p class="compact"><strong>{edu.title}</strong> {edu.subtitle} — {edu.institution}</p>
+      ))}
+    </section>
+
+    <!-- ── CERTIFICATIONS ── -->
+    <section>
+      <h2>{labels.certifications}</h2>
+      <ul>
+        {certifications.map(cert => (
+          <li>{cert.label}{cert.status === 'in-progress' ? ` (${cert.note ?? labels.inProgress})` : ''}</li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- ── LANGUAGES ── -->
+    <section>
+      <h2>{labels.languages}</h2>
+      <p class="compact">{personalInfo.languages.join(' · ')}</p>
+    </section>
+
   </main>
 
 </PrintLayout>
@@ -319,12 +162,9 @@ const printAchievements: Record<string, Record<string, string[]>> = {
   }
 
   .back-link {
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
     color: #374151;
     font-size: 13px;
+    text-decoration: none;
   }
 
   .back-link:hover {
@@ -332,24 +172,7 @@ const printAchievements: Record<string, Record<string, string[]>> = {
     text-decoration: underline;
   }
 
-  .save-group {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 4px;
-  }
-
-  .save-hint {
-    margin: 0;
-    font-size: 10px;
-    color: #6b7280;
-    font-style: italic;
-  }
-
   .actions button {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
     padding: 10px 18px;
     border: 0;
     border-radius: 6px;
@@ -358,7 +181,6 @@ const printAchievements: Record<string, Record<string, string[]>> = {
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    letter-spacing: 0.01em;
   }
 
   .actions button:hover {
@@ -367,54 +189,41 @@ const printAchievements: Record<string, Record<string, string[]>> = {
 
   /* ── Header ── */
   .resume-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    padding-bottom: 10px;
+    padding-bottom: 8px;
     border-bottom: 2px solid #111827;
-    margin-bottom: 10px;
-  }
-
-  .header-left {
-    flex: 1;
+    margin-bottom: 4px;
   }
 
   h1 {
-    margin: 0 0 4px;
-    font-size: 26px;
+    margin: 0 0 2px;
+    font-size: 24px;
     line-height: 1.1;
     color: #111827;
   }
 
   .job-title {
-    margin: 0 0 3px;
+    margin: 0;
     font-size: 13.5px;
     font-weight: 700;
     color: #1e40af;
   }
 
   .subtitle {
-    margin: 0;
+    margin: 0 0 4px;
     font-size: 10.5px;
     color: #4b5563;
   }
 
   .contact {
-    text-align: right;
-    font-size: 10.5px;
+    margin: 0;
+    font-size: 10px;
     color: #374151;
-    flex-shrink: 0;
-  }
-
-  .contact p {
-    margin: 0 0 3px;
   }
 
   /* ── Section headings ── */
   h2 {
-    margin: 0 0 7px;
-    padding-bottom: 3px;
+    margin: 0 0 5px;
+    padding-bottom: 2px;
     border-bottom: 1px solid #d1d5db;
     font-size: 11px;
     text-transform: uppercase;
@@ -423,69 +232,38 @@ const printAchievements: Record<string, Record<string, string[]>> = {
   }
 
   h3 {
-    margin: 0 0 2px;
-    font-size: 12px;
+    margin: 0;
+    font-size: 11.5px;
     color: #111827;
+  }
+
+  h4 {
+    margin: 4px 0 1px;
+    font-size: 10.5px;
+    color: #374151;
   }
 
   p {
     margin: 0 0 3px;
+    font-size: 10.5px;
+    line-height: 1.4;
+    color: #374151;
   }
 
   section {
-    margin-top: 14px;
-  }
-
-  /* ── Summary ── */
-  .summary {
-    margin-bottom: 10px;
-  }
-
-  .summary p {
-    text-align: justify;
-    color: #374151;
-    font-size: 11px;
-    line-height: 1.5;
-  }
-
-  /* ── Grid ── */
-  .resume-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  .main-column,
-  .side-column {
-    min-width: 0;
+    margin-top: 10px;
   }
 
   /* ── Experience ── */
   .experience {
-    padding-bottom: 10px;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  /* Subtle separator between experiences */
-  .experience--separator {
-    border-top: 1px solid #e5e7eb;
-    padding-top: 10px;
+    margin-bottom: 6px;
   }
 
   .experience-heading {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: baseline;
     gap: 8px;
-    margin-bottom: 4px;
-  }
-
-  .company {
-    margin: 2px 0 0;
-    font-weight: 700;
-    font-size: 10.5px;
-    color: #1e40af;
   }
 
   .period {
@@ -493,119 +271,50 @@ const printAchievements: Record<string, Record<string, string[]>> = {
     white-space: nowrap;
     color: #6b7280;
     font-size: 10px;
-    padding-top: 2px;
   }
 
-  /* ── Achievements list ── */
-  .achievement-list {
-    margin: 4px 0 5px;
-    padding-left: 0;
-    list-style: none;
-  }
-
-  .achievement-list li {
-    position: relative;
-    padding-left: 13px;
-    margin-bottom: 3px;
-    font-size: 11px;
-    color: #374151;
-    line-height: 1.45;
-  }
-
-  .achievement-list li::before {
-    content: '–';
-    position: absolute;
-    left: 0;
-    color: #9ca3af;
-  }
-
-  /* ── Tech tags ── */
-  .tech-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin-top: 6px;
-  }
-
-  .tech-tag {
-    display: inline-block;
-    padding: 2px 7px;
-    background: #eff6ff;
-    color: #1e40af;
-    border: 1px solid #bfdbfe;
-    border-radius: 4px;
-    font-size: 9px;
-    font-weight: 600;
-    white-space: nowrap;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  /* ── Education ── */
-  .education {
-    margin-bottom: 9px;
-    break-inside: avoid;
-  }
-
-  .edu-subtitle {
-    font-size: 10.5px;
-    color: #374151;
-  }
-
-  .edu-location {
-    font-size: 10px;
+  .meta {
     color: #6b7280;
-  }
-
-  /* ── Skills ── */
-  .skills-group {
-    margin-bottom: 6px;
-  }
-
-  .skill-label {
-    font-weight: 700;
     font-size: 10px;
+  }
+
+  ul {
+    margin: 1px 0 3px;
+    padding-left: 14px;
+  }
+
+  li {
+    margin-bottom: 1px;
+    font-size: 10.5px;
+    line-height: 1.4;
     color: #374151;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+  }
+
+  .env {
+    margin-top: 3px;
+    font-size: 10px;
+    color: #4b5563;
+  }
+
+  .skill-line {
     margin-bottom: 2px;
   }
 
-  .skill-tags {
-    font-size: 10px;
-    color: #4b5563;
-    line-height: 1.5;
-  }
-
-  /* ── Simple list ── */
-  .simple-list {
-    margin: 4px 0 0;
-    padding-left: 14px;
-    font-size: 11px;
-  }
-
-  .simple-list li {
+  .compact {
     margin-bottom: 3px;
   }
 
   @media print {
-    .resume-grid {
-      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
-      gap: 14px;
-    }
-
     h1 {
-      font-size: 24px;
+      font-size: 22px;
     }
 
     section {
-      margin-top: 12px;
+      margin-top: 8px;
     }
 
-    .tech-tag {
-      background: #eff6ff !important;
-      color: #1e40af !important;
-      border-color: #bfdbfe !important;
+    .experience {
+      break-inside: avoid;
     }
   }
 </style>

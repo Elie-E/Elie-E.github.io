@@ -406,6 +406,7 @@ const t = contactTranslations[lang as keyof typeof contactTranslations] || conta
         if (!res.ok) throw new Error('Server error');
         if (status) { status.textContent = i18n.success; status.className = 'text-sm font-mono text-green-600'; }
         form.reset();
+        document.dispatchEvent(new CustomEvent('logo:happy'));
       } catch {
         if (status) { status.textContent = i18n.error; status.className = 'text-sm font-mono text-red-600'; }
       } finally {

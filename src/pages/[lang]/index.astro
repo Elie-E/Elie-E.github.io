@@ -1,10 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getPersonalInfo, getIntroTextData, getCtaContent, getServiceSectionContent, getHeroContent, getHeroFrameworks, getStrengths, getPracticesContent } from '../../data/index.js';
+import { getPersonalInfo, getHeroContent, getHeroStack, getBackgroundContent, getDomains, getMethodContent, getProjectsSectionContent, getOpenToContent, getResumeProjects } from '../../data/index.js';
 import { languages } from '../../types/index.js';
-import JourneySection from '../../components/JourneySection.astro';
 import SkillsSection from '../../components/SkillsSection.astro';
-import TestimonialsCarousel from '../../components/TestimonialsCarousel.astro';
 import ExperienceTimeline from '../../components/ExperienceTimeline.astro';
 import ContactSection from '../../components/ContactSection.astro';
 
@@ -18,35 +16,26 @@ export async function getStaticPaths() {
 // Get language from URL path
 const lang = Astro.params.lang || 'en';
 const personalInfo = getPersonalInfo(lang);
-const introTextData = getIntroTextData(lang);
-const ctaContent = getCtaContent(lang);
-const serviceSectionContent = getServiceSectionContent(lang);
 const heroContent = getHeroContent(lang);
-const heroFrameworks = getHeroFrameworks();
-// Each tool's own brand color
-const frameworkColors: Record<string, string> = {
-  laravel: 'bg-[#FF2D20]/10 text-[#FF2D20] border-[#FF2D20]/30',
-  symfony: 'bg-black/5 text-gray-900 border-black/20',
-  node: 'bg-[#339933]/10 text-[#2b7f2b] border-[#339933]/30',
-  angular: 'bg-[#DD0031]/10 text-[#DD0031] border-[#DD0031]/30',
-  vue: 'bg-[#4FC08D]/10 text-[#4FC08D] border-[#4FC08D]/30',
+const heroStack = getHeroStack(lang);
+const stackColors: Record<string, { bar: string; label: string; chip: string }> = {
+  blue:    { bar: 'border-blue-500',    label: 'text-blue-700',    chip: 'bg-blue-50 text-blue-900 border-blue-300' },
+  emerald: { bar: 'border-emerald-500', label: 'text-emerald-700', chip: 'bg-emerald-50 text-emerald-900 border-emerald-300' },
+  violet:  { bar: 'border-violet-500',  label: 'text-violet-700',  chip: 'bg-violet-50 text-violet-900 border-violet-300' },
+  orange:  { bar: 'border-orange-500',  label: 'text-orange-700',  chip: 'bg-orange-50 text-orange-900 border-orange-300' },
 };
-const strengths = getStrengths(lang);
-const practicesContent = getPracticesContent(lang);
+const background = getBackgroundContent(lang);
+const domains = getDomains(lang);
+const method = getMethodContent(lang);
+const projectsContent = getProjectsSectionContent(lang);
+const projects = getResumeProjects(lang);
+const openTo = getOpenToContent(lang);
+
 const currentPath = `/${lang}`;
 const currentLang = lang;
 const canonical = `https://elie-e.github.io/${lang}`;
 const title = `${personalInfo.name} - ${personalInfo.title}`;
-const description = personalInfo.bio;
-
-// Navigation translations
-const navTranslations = {
-  en: { resume: 'Resume', portfolio: 'Portfolio', blog: 'Blog', about: 'About', contact: 'Contact', services: 'Services' },
-  fr: { resume: 'CV', portfolio: 'Portfolio', blog: 'Blog', about: 'À propos', contact: 'Contact', services: 'Services' },
-  es: { resume: 'Currículum', portfolio: 'Portafolio', blog: 'Blog', about: 'Acerca de', contact: 'Contacto', services: 'Servicios' },
-};
-
-const nav = navTranslations[lang as keyof typeof navTranslations] || navTranslations.en;
+const description = `${personalInfo.title} · ${personalInfo.subtitle}. ${personalInfo.bio}`;
 ---
 
 <Layout 
@@ -58,239 +47,183 @@ const nav = navTranslations[lang as keyof typeof navTranslations] || navTranslat
 >
   <main>
     <!-- Hero Section -->
-    <section class="py-12 md:py-20 bg-gradient-to-br from-blue-50 via-white to-cyan-50 hero-section">
+    <section class="py-14 md:py-24 bg-gradient-to-br from-blue-50 via-white to-cyan-50 hero-section">
       <div class="container mx-auto px-4 md:px-6 max-w-full overflow-hidden">
-        <div class="max-w-6xl mx-auto">
-          <div class="grid lg:grid-cols-2 gap-6 md:gap-8 lg:gap-12 items-start lg:items-center">
-            <!-- Text Content -->
-            <div class="text-center lg:text-left order-2 lg:order-1 w-full max-w-full">
-              <h1 class="text-2xl md:text-3xl lg:text-6xl font-bold mb-3 md:mb-4 lg:mb-6 bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
-                {personalInfo.name}
-              </h1>
-              <h2 class="text-base md:text-lg lg:text-2xl text-gray-600 mb-1 md:mb-2">
-                {heroContent.roleTitle}
-              </h2>
-              <p class="text-xs md:text-sm lg:text-base font-mono uppercase tracking-widest text-blue-500 mb-1">
-                {heroContent.tagline}
-              </p>
-              <p class="text-sm md:text-base lg:text-xl font-semibold text-gray-800 mb-1">{heroContent.headline}</p>
-              <p class="text-xs md:text-sm lg:text-base text-gray-600 mb-3 md:mb-4">{heroContent.subheadline}</p>
-              <div class="flex flex-wrap justify-center lg:justify-start gap-1.5 mb-4 md:mb-6 lg:mb-8">
-                {heroFrameworks.map(fw => (
-                  <span class={`px-2 py-0.5 text-[10px] md:text-xs font-medium rounded-full border ${frameworkColors[fw.key]}`}>
-                    {fw.name}
-                  </span>
-                ))}
-              </div>
-              <div class="text-xs md:text-sm lg:text-lg text-gray-700 max-w-full mx-auto lg:mx-0 mb-6 md:mb-8 lg:mb-12 leading-relaxed px-2 lg:px-0 space-y-2 md:space-y-3">
-                {heroContent.intro.split(/\n\s*\n/).map((paragraph) => (
-                  <p>{paragraph.trim()}</p>
-                ))}
-              </div>
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center max-w-6xl mx-auto">
+          <div class="text-center lg:text-left">
+          <p class="inline-flex items-center gap-2 px-3 py-1 mb-5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            {heroContent.available}
+          </p>
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-3 md:mb-4 bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
+            {personalInfo.name}
+          </h1>
+          <h2 class="text-xl md:text-2xl lg:text-3xl font-semibold text-gray-800 mb-2">
+            {heroContent.roleTitle}
+          </h2>
+          <p class="text-xs md:text-sm lg:text-base font-mono uppercase tracking-widest text-blue-500 mb-4">
+            {heroContent.tagline}
+          </p>
+          <p class="text-lg md:text-2xl font-semibold text-gray-900 mb-5">{heroContent.headline}</p>
+          <div class="text-sm md:text-base lg:text-lg text-gray-700 leading-relaxed space-y-3 mb-6">
+            {heroContent.intro.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+          <div class="flex flex-wrap justify-center lg:justify-start gap-2 mb-8">
+            {heroContent.tags.map(tag => (
+              <span class="px-3 py-1 text-xs md:text-sm font-medium rounded-full bg-white text-blue-700 border border-blue-200 shadow-sm">{tag}</span>
+            ))}
+          </div>
+          <div class="flex flex-wrap justify-center lg:justify-start gap-3">
+            <a href={`/${lang}/resume/`} class="px-5 py-2.5 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold rounded-xl hover:opacity-90 transition-all duration-300 hover:scale-105 shadow-lg text-sm">
+              {heroContent.ctaResume}
+            </a>
+            <a href={`/${lang}/portfolio`} class="px-5 py-2.5 bg-white text-cyan-600 border-2 border-cyan-200 rounded-xl hover:bg-cyan-50 hover:border-cyan-400 transition-all duration-300 hover:scale-105 shadow-lg text-sm font-medium">
+              {heroContent.ctaProjects}
+            </a>
+          </div>
+          </div>
 
-              <!-- Quick Navigation -->
-              <div class="flex flex-nowrap justify-center lg:justify-start gap-1 md:gap-2 mb-8 md:mb-12 overflow-x-auto px-1 md:px-2">
-                <a href={`/${lang}/resume/`} class="px-2 py-1 md:px-3 md:py-2 bg-white text-gray-700 border-2 border-gray-300 rounded-lg md:rounded-xl hover:bg-gray-50 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl whitespace-nowrap text-xs">
-                  {heroContent.ctaResume}
-                </a>
-
-                <a href={`/${lang}/portfolio`} class="px-2 py-1 md:px-3 md:py-2 bg-white text-cyan-600 border-2 border-cyan-200 rounded-lg md:rounded-xl hover:bg-cyan-50 hover:border-cyan-400 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl whitespace-nowrap text-xs font-medium" style="box-shadow: 0 0 8px rgba(6,182,212,0.25);">
-                  {heroContent.ctaProjects}
-                </a>
-              </div>
-
-              <!-- Strengths strip -->
-              <div class="grid grid-cols-3 gap-2 md:gap-4 max-w-full lg:max-w-xl">
-                {strengths.map(strength => (
-                  <div class="text-center lg:text-left px-1">
-                    <p class="text-xs md:text-sm font-bold text-gray-900">{strength.title}</p>
-                    <p class="text-[10px] md:text-xs text-gray-500 leading-snug">{strength.description}</p>
+          <!-- Core stack card -->
+          <div class="flex justify-center lg:justify-end">
+            <div class="w-full max-w-sm lg:max-w-md bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-blue-100 p-6 md:p-8 space-y-5">
+              {heroStack.rows.map(row => (
+                <div class={`border-l-4 pl-4 ${stackColors[row.color].bar}`}>
+                  <p class={`text-sm font-bold uppercase tracking-wider mb-2 ${stackColors[row.color].label}`}>{row.label}</p>
+                  <div class="flex flex-wrap gap-2">
+                    {row.items.map(item => (
+                      <span class={`px-2.5 py-1 text-xs font-semibold rounded-full border shadow-sm ${stackColors[row.color].chip}`}>{item}</span>
+                    ))}
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
-
-            <!-- Tech Stack Card -->
-            <div class="flex justify-center lg:justify-end order-1 lg:order-2">
-              <div class="w-full max-w-sm lg:max-w-md bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-blue-100 p-6 md:p-8 space-y-5">
-                <!-- Card header -->
-                <div class="pb-4 border-b border-gray-100">
-                  <p class="text-xs font-mono uppercase tracking-widest text-blue-400 mb-1">CORE STACK</p>
-                </div>
-
-                <!-- Backend -->
-                <div>
-                  <p class="text-xs font-bold uppercase tracking-wider text-indigo-500 mb-2">Backend</p>
-                  <div class="flex flex-wrap gap-2">
-                    {['PHP', 'Laravel', 'Symfony', 'Node.js', 'MySQL', 'REST APIs'].map(tag => (
-                      <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">{tag}</span>
-                    ))}
-                  </div>
-                </div>
-
-                <!-- Frontend -->
-                <div>
-                  <p class="text-xs font-bold uppercase tracking-wider text-cyan-500 mb-2">Frontend</p>
-                  <div class="flex flex-wrap gap-2">
-                    {['JavaScript / TypeScript', 'Angular', 'Vue', 'Nuxt', 'Tailwind'].map(tag => (
-                      <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-cyan-50 text-cyan-700 border border-cyan-100">{tag}</span>
-                    ))}
-                  </div>
-                </div>
-
-                <!-- Production -->
-                <div>
-                  <p class="text-xs font-bold uppercase tracking-wider text-orange-500 mb-2">Infrastructure</p>
-                  <div class="flex flex-wrap gap-2">
-                    {['Docker', 'Linux / VPS', 'AWS', 'Cloudflare', 'Caddy'].map(tag => (
-                      <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-orange-50 text-orange-700 border border-orange-100">{tag}</span>
-                    ))}
-                  </div>
-                </div>
-
-                <!-- AI-assisted -->
-                <div>
-                  <p class="text-xs font-bold uppercase tracking-wider text-violet-500 mb-2">{lang === 'fr' ? 'IA & Automatisation' : 'AI & Automation'}</p>
-                  <div class="flex flex-wrap gap-2">
-                    {['Claude Code', 'AI Coding Agents', 'Code Review'].map(tag => (
-                      <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-violet-50 text-violet-700 border border-violet-100">{tag}</span>
-                    ))}
-                  </div>
-                </div>
-
-                <!-- Focus -->
-                <div class="pt-4 border-t border-gray-100">
-                  <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Focus</p>
-                  <p class="text-sm text-gray-700 leading-relaxed">{heroContent.focus}</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Photo (commented out - replaced by tech stack card above)
-            <div class="flex justify-center lg:justify-end order-1 lg:order-2 photo-container">
-              <div class="relative group">
-                <div class="w-56 h-56 md:w-72 md:h-72 lg:w-[28rem] lg:h-[28rem] rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl border-4 border-blue-200 hover:border-blue-400 transition-all duration-500 hover:scale-105 hover:shadow-3xl">
-                <picture>
-                  <source srcset="/images/og-image.webp" type="image/webp">
-                  <img 
-                    src="/images/og-image.png" 
-                    alt="Alban - Full Stack Developer"
-                    class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
-                    style="object-position: center 20%;"
-                    loading="eager"
-                    decoding="sync"
-                    fetchpriority="high"
-                  />
-                </picture>
-                </div>
-                <div class="absolute top-2 right-2 md:top-4 md:right-4 w-6 h-6 md:w-8 md:h-8 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full opacity-20 animate-pulse group-hover:opacity-40 transition-opacity duration-300 decorative-element"></div>
-                <div class="absolute bottom-2 left-2 md:bottom-4 md:left-4 w-4 h-4 md:w-6 md:h-6 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full opacity-30 animate-pulse group-hover:opacity-50 transition-opacity duration-300 decorative-element" style="animation-delay: 0.5s;"></div>
-                <div class="absolute top-1/2 left-2 md:left-4 w-3 h-3 md:w-4 md:h-4 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full opacity-25 animate-pulse group-hover:opacity-40 transition-opacity duration-300 decorative-element" style="animation-delay: 1s;"></div>
-                <div class="absolute inset-0 rounded-2xl md:rounded-3xl bg-gradient-to-r from-blue-400/20 to-cyan-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
-              </div>
-            </div>
-            -->
-
           </div>
         </div>
       </div>
     </section>
 
-
-    <!-- Small section to replace my journey -->
-    <div class="text-center mb-12 md:mb-16">
-      <h2 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-4">
-        { introTextData.title }
-      </h2>
-      <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
-        { introTextData.firstParagraph }
-      </p>
-      <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
-        { introTextData.secondParagraph }
-      </p>
-    </div>
-
-    <!-- Call to Action -->
-    <div class="text-center mt-12 md:mt-16">
-      <div class="bg-white/60 backdrop-blur-sm rounded-2xl p-4 md:p-8 border border-blue-100 max-w-2xl mx-auto">
-        <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-4">
-          {ctaContent.ctaTitle}
-        </h3>
-        <p class="text-gray-600 mb-6 text-sm md:text-base">
-          {ctaContent.ctaDescription}
-        </p>
-        <a 
-          href={`/${lang}/contact`}
-          class="inline-flex items-center px-6 py-3 md:px-8 md:py-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-cyan-700 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl text-sm md:text-base"
-        >
-          {ctaContent.ctaButton}
-          <svg class="ml-2 w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-          </svg>
-        </a>
-      </div>
-    </div>
-
-    <!-- My Journey Section -->
-    <!-- <JourneySection lang={lang} /> -->
-
-    <!-- Skills Section -->
-    <SkillsSection lang={lang} />
-
-    <!-- Engineering & Development Practices -->
-    <section class="py-12 md:py-16 bg-gray-50">
-      <div class="container mx-auto px-4 md:px-6 max-w-5xl">
-        <div class="text-center mb-8 md:mb-10">
-          <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-3">
-            {practicesContent.title}
+    <!-- Four areas of expertise -->
+    <section class="py-14 md:py-20 bg-white">
+      <div class="container mx-auto px-4 md:px-6 max-w-6xl">
+        <div class="text-center mb-10 md:mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-3">
+            {domains.title}
           </h2>
-          <p class="text-gray-600 max-w-xl mx-auto">{practicesContent.subtitle}</p>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">{domains.subtitle}</p>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {practicesContent.items.map(item => (
-            <div class="flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <span class="text-xl">{item.icon}</span>
-              <span class="text-sm font-medium text-gray-800">{item.label}</span>
-            </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {domains.items.map(item => (
+            <article class="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-lg hover:border-blue-200 transition-all duration-300">
+              <div class="text-3xl mb-3" aria-hidden="true">{item.icon}</div>
+              <h3 class="text-lg font-bold text-gray-900 mb-2">{item.title}</h3>
+              <p class="text-sm text-gray-600 leading-relaxed mb-4">{item.description}</p>
+              <p class="mt-auto text-xs font-mono text-blue-600 leading-relaxed">{item.keywords.join(' · ')}</p>
+            </article>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Testimonials Carousel -->
-    <!-- <TestimonialsCarousel lang={lang} /> -->
-    
+    <!-- From specification to production -->
+    <section class="py-14 md:py-20 bg-gradient-to-br from-gray-900 via-blue-950 to-gray-900 text-white">
+      <div class="container mx-auto px-4 md:px-6 max-w-4xl">
+        <div class="text-center mb-10 md:mb-12">
+          <p class="text-xs uppercase tracking-widest text-blue-400 font-mono mb-3">{method.label}</p>
+          <h2 class="text-2xl md:text-4xl font-bold mb-4">{method.title}</h2>
+          <p class="text-gray-300 max-w-2xl mx-auto">{method.description}</p>
+        </div>
+
+        <div class="hidden md:grid grid-cols-[1fr_auto_1fr] gap-x-6 mb-3 text-xs font-mono uppercase tracking-widest">
+          <p class="text-right text-violet-300">🤖 {method.agentsLabel}</p>
+          <span></span>
+          <p class="text-cyan-300">👤 {method.meLabel}</p>
+        </div>
+
+        <ol class="space-y-4">
+          {method.steps.map((step, i) => (
+            <li class="grid md:grid-cols-[1fr_auto_1fr] md:gap-x-6 gap-y-2 items-center">
+              <p class="hidden md:block text-right text-sm text-gray-200 rounded-xl border border-violet-400/30 bg-violet-500/10 p-3">{step.agents}</p>
+              <div class="flex items-center gap-3 md:flex-col md:gap-1 md:w-28 md:text-center">
+                <span class="text-xs font-mono text-gray-500">{String(i + 1).padStart(2, '0')}</span>
+                <span class="text-lg font-bold">{step.name}</span>
+              </div>
+              <div class="md:hidden text-sm text-gray-200 rounded-xl border border-violet-400/30 bg-violet-500/10 p-3">
+                <span class="font-mono text-xs uppercase tracking-wider text-violet-300 block mb-1">🤖 {method.agentsLabel}</span>
+                {step.agents}
+              </div>
+              <div class="text-sm text-gray-200 rounded-xl border border-cyan-400/30 bg-cyan-500/10 p-3">
+                <span class="md:hidden font-mono text-xs uppercase tracking-wider text-cyan-300 block mb-1">👤 {method.meLabel}</span>
+                {step.me}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <SkillsSection lang={lang} />
+
     <!-- Experience Timeline -->
     <ExperienceTimeline lang={lang} />
 
-    <!-- Services Teaser -->
-    <section class="py-12 md:py-16 bg-gradient-to-br from-gray-900 via-blue-950 to-gray-900 text-white">
+    <!-- Business / entrepreneurial background -->
+    <section class="py-12 md:py-16 bg-white">
+      <div class="container mx-auto px-4 md:px-6 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-4">
+          {background.title}
+        </h2>
+        {background.paragraphs.map(paragraph => (
+          <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-3">{paragraph}</p>
+        ))}
+      </div>
+    </section>
+
+    <!-- Selected projects -->
+    <section class="py-14 md:py-20 bg-gray-50">
       <div class="container mx-auto px-4 md:px-6 max-w-5xl">
-        <div class="text-center mb-8 md:mb-10">
-          <p class="text-xs uppercase tracking-widest text-blue-400 font-mono mb-2">{serviceSectionContent.title}</p>
-          <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-3">{serviceSectionContent.subtitle}</h2>
-          <p class="text-gray-300 max-w-xl mx-auto">{serviceSectionContent.text}</p>
+        <div class="text-center mb-10">
+          <h2 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-3">
+            {projectsContent.title}
+          </h2>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">{projectsContent.subtitle}</p>
         </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {[
-            { label: serviceSectionContent.label1.title, desc: serviceSectionContent.label1.description, icon: serviceSectionContent.label1.icon },
-            { label: serviceSectionContent.label2.title, desc: serviceSectionContent.label2.description, icon: serviceSectionContent.label2.icon },
-            { label: serviceSectionContent.label3.title, desc: serviceSectionContent.label3.description, icon: serviceSectionContent.label3.icon },
-            { label: serviceSectionContent.label4.title, desc: serviceSectionContent.label4.description, icon: serviceSectionContent.label4.icon },
-          ].map(s => (
-            <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-sm">
-              <div class="text-2xl mb-2">{s.icon}</div>
-              <div class="font-semibold text-white mb-1">{s.label}</div>
-              <div class="text-gray-400 text-xs">{s.desc}</div>
-            </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          {projects.map(project => (
+            <article class="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-lg transition-all duration-300">
+              <p class="text-xs font-mono uppercase tracking-widest text-blue-500 mb-2">{project.tag}</p>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">{project.name}</h3>
+              <p class="text-sm text-gray-600 leading-relaxed mb-4">{project.description}</p>
+              <p class="text-xs font-mono text-blue-600 mb-4">{project.stack.join(' · ')}</p>
+              <a href={project.url} target="_blank" rel="noopener noreferrer" class="mt-auto text-sm font-semibold text-cyan-600 hover:text-cyan-700">
+                {projectsContent.visit} ↗
+              </a>
+            </article>
           ))}
         </div>
-        <div class="text-center">
-          <a href={`/${lang}/services`} class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold rounded-xl hover:opacity-90 transition-all duration-300 hover:scale-105 shadow-lg">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-            { serviceSectionContent.ctaButton }
-          </a>
+        <div class="text-center mt-8">
+          <a href={`/${lang}/portfolio`} class="text-sm font-semibold text-blue-600 hover:text-blue-700">{projectsContent.cta} →</a>
         </div>
+      </div>
+    </section>
+
+    <!-- Open to opportunities -->
+    <section class="py-14 md:py-16 bg-white">
+      <div class="container mx-auto px-4 md:px-6 max-w-3xl text-center">
+        <p class="text-xs uppercase tracking-widest text-blue-500 font-mono mb-3">{openTo.label}</p>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">{openTo.title}</h2>
+        <p class="text-gray-600 mb-6">{openTo.text}</p>
+        <p class="text-xs uppercase tracking-wider text-gray-500 mb-3">{openTo.rolesLabel}</p>
+        <div class="flex flex-wrap justify-center gap-2 mb-8">
+          {openTo.roles.map(role => (
+            <span class="px-3 py-1.5 text-sm font-medium rounded-lg bg-blue-50 text-blue-700 border border-blue-100">{role}</span>
+          ))}
+        </div>
+        <a href={`/${lang}/contact`} class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold rounded-xl hover:opacity-90 transition-all duration-300 hover:scale-105 shadow-lg text-sm">
+          {openTo.cta}
+        </a>
       </div>
     </section>
 
@@ -308,7 +241,8 @@ const nav = navTranslations[lang as keyof typeof navTranslations] || navTranslat
     "url": "https://elie-e.github.io",
     "image": "https://elie-e.github.io/images/og-image.png",
     "sameAs": [
-      "https://linkedin.com/in/alban-augier-a64297108/"
+      personalInfo.linkedin,
+      personalInfo.github
     ],
     "address": {
       "@type": "PostalAddress",
@@ -319,8 +253,9 @@ const nav = navTranslations[lang as keyof typeof navTranslations] || navTranslat
       "name": "Advercity"
     },
     "knowsAbout": [
-      "PHP", "Laravel", "JavaScript", "React", "Python",
-      "Web Development", "Project Management", "Full Stack Development"
+      "Software Architecture", "System Design", "Full-Stack Development",
+      "Spec-Driven Development", "Agentic Engineering", "LLM Integration",
+      "AWS", "Docker", "PHP", "Laravel", "TypeScript", "Python"
     ]
   })} />
 </Layout>

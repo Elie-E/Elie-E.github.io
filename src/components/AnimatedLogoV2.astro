@@ -1,0 +1,455 @@
+---
+// Animated logo, v2: same idea as the classic one (a kaomoji coding on a laptop), but the laptop screen
+// now "lives" and the cycle tells a story: bug -> fix -> an AI agent proposes, the human reviews -> ship.
+// Switch between versions with ?logo=classic|v2 (see AnimatedLogo.astro).
+export interface Props {
+  currentLang: string;
+}
+const { currentLang } = Astro.props;
+const labels: Record<string, string> = { fr: 'Accueil', en: 'Home', es: 'Inicio' };
+const label = labels[currentLang] ?? labels.en;
+---
+
+<span class="logo-v2-wrap">
+  <a
+    href={`/${currentLang}`}
+    class="logo-v2 text-2xl font-bold inline-block hover:scale-110 origin-left transition-transform duration-300"
+    data-state="idle"
+    data-agent="0"
+    aria-label={label}
+  ><span class="head" aria-hidden="true"><span class="face">( °_°)</span></span><span class="arm" aria-hidden="true">-</span><span class="laptop" aria-hidden="true">_/</span><span class="status" aria-hidden="true"></span><span class="screen" aria-hidden="true"></span><span class="agent" aria-hidden="true">[•_•]</span></a>
+</span>
+
+<style>
+  /* Animatable gradient stops: the whole logo changes color with its state */
+  @property --g1 { syntax: '<color>'; inherits: true; initial-value: #34d399; }
+  @property --g2 { syntax: '<color>'; inherits: true; initial-value: #10b981; }
+  @property --g3 { syntax: '<color>'; inherits: true; initial-value: #0fa876; }
+  @property --g4 { syntax: '<color>'; inherits: true; initial-value: #059669; }
+
+  .logo-v2 {
+    --g1: #34d399; --g2: #10b981; --g3: #0fa876; --g4: #059669;
+    --look: 0;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    font-family: monospace;
+    font-variant-ligatures: none;
+    white-space: pre;
+    text-decoration: none;
+    transition: --g1 0.35s, --g2 0.35s, --g3 0.35s, --g4 0.35s, filter 0.35s, transform 0.3s;
+  }
+
+  /* ── Color by state ── */
+  .logo-v2[data-state="bug"] { --g1: #f87171; --g2: #ef4444; --g3: #dc2626; --g4: #b91c1c; }
+  .logo-v2[data-state="reject"] { --g1: #f87171; --g2: #ef4444; --g3: #dc2626; --g4: #b91c1c; }
+  .logo-v2[data-state="focus"] { --g1: #fbbf24; --g2: #f59e0b; --g3: #d97706; --g4: #b45309; }
+  .logo-v2[data-state="agent-suggest"],
+  .logo-v2[data-state="agent-review"] { --g1: #34d399; --g2: #10b981; --g3: #34d399; --g4: #8b5cf6; }
+
+  /* Soft glow on success states */
+  .logo-v2[data-state="solution"],
+  .logo-v2[data-state="accept"],
+  .logo-v2[data-state="ship"],
+  .logo-v2[data-state="happy"] {
+    filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.55));
+  }
+
+  /* Gradient on each child (background-clip:text on a parent would not repaint animated children) */
+  .face, .arm, .laptop, .agent {
+    display: inline-block;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .face   { background-image: linear-gradient(to right, var(--g1), var(--g2)); }
+  .arm    { background-image: linear-gradient(to right, var(--g2), var(--g3)); transform-origin: left center; }
+  .laptop { background-image: linear-gradient(to right, var(--g3), var(--g4)); }
+
+  /* Head turns slightly toward the pointer */
+  .head {
+    display: inline-block;
+    transform: translateX(calc(var(--look) * 2px));
+    transition: transform 0.25s ease-out;
+  }
+
+  /* ── Screen: status + code glyphs rising from the laptop ── */
+  .status {
+    position: absolute;
+    left: 15ch; /* 7.5ch of the parent font: this element is 0.5em, so its ch is half as wide */
+    bottom: 100%;
+    margin-bottom: -2px;
+    font-size: 0.5em;
+    line-height: 1;
+    color: var(--g3);
+    pointer-events: none;
+  }
+  .screen {
+    position: absolute;
+    left: 8.6ch;
+    bottom: 100%;
+    pointer-events: none;
+  }
+  .screen :global(.glyph) {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    white-space: pre;
+    font-size: 0.42em;
+    line-height: 1;
+    color: var(--g3);
+    opacity: 0;
+    animation: glyphRise 1.1s ease-out forwards;
+  }
+  .screen :global(.glyph.agent) { color: #8b5cf6; }
+  .screen :global(.glyph.ship) {
+    font-size: 0.5em;
+    color: #10b981;
+    animation: glyphShip 1.5s ease-in forwards;
+  }
+
+  @keyframes glyphRise {
+    0%   { opacity: 0; transform: translate(var(--dx, 0), 4px); }
+    20%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(var(--dx, 0) + 6px), -16px); }
+  }
+  @keyframes glyphShip {
+    0%   { opacity: 0; transform: translate(0, 4px); }
+    20%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(34px, -26px); }
+  }
+
+  /* ── AI agent next to the laptop ── */
+  .agent {
+    position: absolute;
+    left: 100%;
+    margin-left: 6px;
+    top: 50%;
+    margin-top: -0.6em;
+    font-size: 0.75em;
+    line-height: 1.2;
+    background-image: linear-gradient(to right, #a78bfa, #7c3aed);
+    opacity: 0;
+    translate: -8px 0;
+    transition: opacity 0.3s, translate 0.3s;
+    pointer-events: none;
+  }
+  .logo-v2[data-agent="1"] .agent {
+    opacity: 1;
+    translate: 0 0;
+    animation: agentBob 0.7s ease-in-out infinite alternate;
+  }
+  .logo-v2[data-agent="leave"] .agent {
+    opacity: 0;
+    translate: 16px 0;
+  }
+  @keyframes agentBob {
+    from { transform: translateY(-1px); }
+    to   { transform: translateY(2px); }
+  }
+
+  /* ── Arm / laptop ── */
+  .logo-v2[data-state="idle"] .arm,
+  .logo-v2[data-state="sleep"] .arm {
+    animation: armBounce 0.45s ease-in-out infinite alternate;
+  }
+  .logo-v2[data-state="sleep"] .arm { animation: none; } /* nothing to type on: the laptop is closed */
+  @keyframes armBounce {
+    from { transform: translateY(-1.5px); }
+    to   { transform: translateY(1.5px); }
+  }
+
+  .logo-v2[data-state="typing"] .arm {
+    animation: typing 0.15s ease-in-out infinite alternate;
+  }
+  @keyframes typing {
+    from { transform: translateY(-4px) rotate(-8deg); }
+    to   { transform: translateY(3px)  rotate(8deg); }
+  }
+
+  /* Hover: types faster */
+  .logo-v2:hover .arm {
+    animation: typing 0.09s ease-in-out infinite alternate;
+  }
+
+  /* ── Face ── */
+  .logo-v2[data-state="bug"] .face { animation: jump 0.25s 3; }
+  .logo-v2[data-state="bug"] .laptop { animation: flash 0.3s 3; }
+  .logo-v2[data-state="bug"] .status { animation: shake 0.1s infinite alternate; }
+  @keyframes jump {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+  }
+  @keyframes flash {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.25; }
+  }
+  @keyframes shake {
+    from { transform: translateX(-1px); }
+    to   { transform: translateX(1px); }
+  }
+
+  .logo-v2[data-state="focus"] .face { animation: concentrating 0.5s ease-in-out infinite; }
+  @keyframes concentrating {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(3px); }
+  }
+
+  .logo-v2[data-state="solution"] .face,
+  .logo-v2[data-state="accept"] .face,
+  .logo-v2[data-state="ship"] .face,
+  .logo-v2[data-state="happy"] .face {
+    animation: success 0.5s ease-in-out 2;
+  }
+  @keyframes success {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.13); }
+  }
+
+  .logo-v2[data-state="agent-review"] .face { transform: translateX(2px); }
+
+  .logo-v2[data-state="reject"] .face { animation: shake 0.1s 4 alternate; }
+
+  /* Sleep: floating "z" */
+  .logo-v2[data-state="sleep"] .face { animation: sleepy 1.5s ease-in-out infinite; position: relative; }
+  .logo-v2[data-state="sleep"] .face::after {
+    content: "z";
+    position: absolute;
+    left: -10px;
+    top: -10px;
+    font-size: 11px;
+    pointer-events: none;
+    -webkit-text-fill-color: initial;
+    color: #10b981;
+    animation: floatingZ 1.5s ease-out infinite;
+  }
+  @keyframes sleepy {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(3px); }
+  }
+  @keyframes floatingZ {
+    0%   { opacity: 0; transform: translateY(5px); }
+    40%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-12px); }
+  }
+
+  /* Accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .face, .arm, .laptop, .agent, .status, .logo-v2 .face::after {
+      animation: none !important;
+    }
+    .head { transition: none; transform: none; }
+  }
+</style>
+
+<script>
+  type Stage = {
+    state: string;
+    face: string;
+    dur: number;
+    status?: string; // 'spinner' = animated, anything else is shown as is
+    typing?: boolean;
+    agent?: '0' | '1' | 'leave';
+    agentFace?: string;
+    emit?: string[]; // glyphs sent by the agent
+    ship?: boolean;
+    closeLaptop?: boolean; // laptop folds shut shortly after the stage starts
+  };
+
+  const STAGES: Record<string, Stage> = {
+    idle:     { state: 'idle',          face: '( °_°)', dur: 1500 },
+    typing:   { state: 'typing',        face: '( °_°)', dur: 2400, typing: true },
+    bug:      { state: 'bug',           face: '( O_O)', dur: 1300, status: '!' },
+    focus:    { state: 'focus',         face: '( >_<)', dur: 1700, status: 'spinner' },
+    solution: { state: 'solution',      face: '( ✧_✧)', dur: 1400, status: '✓' },
+    suggest:  { state: 'agent-suggest', face: '( °_°)', dur: 1500, agent: '1', agentFace: '[•_•]', emit: ['+ fn()', '</>'] },
+    review:   { state: 'agent-review',  face: '( ¬_¬)', dur: 1200, agent: '1', agentFace: '[•_•]', status: '?' },
+    accept:   { state: 'accept',        face: '( ^_^)', dur: 1400, agent: '1', agentFace: '[^_^]', status: '✓' },
+    reject:   { state: 'reject',        face: '( ò_ó)', dur: 1300, agent: 'leave', agentFace: '[;_;]', status: '✗' },
+    rewrite:  { state: 'typing',        face: '( °_°)', dur: 1500, typing: true },
+    ship:     { state: 'ship',          face: '( ^_^)', dur: 1800, ship: true },
+    sleep:    { state: 'sleep',         face: '( -_-)', dur: 2600, closeLaptop: true },
+    // Triggered by events (not part of the cycle)
+    happy:    { state: 'happy',         face: '( ^o^)', dur: 2000, status: '♥' },
+    coffee:   { state: 'happy',         face: '( ^_^)', dur: 2400, status: '☕' },
+  };
+
+  // One loop of the story. Odd loops: the human rejects the agent's suggestion and rewrites it.
+  function loopOrder(n: number): string[] {
+    const verdict = n % 2 === 0 ? ['accept'] : ['reject', 'rewrite'];
+    return ['idle', 'typing', 'bug', 'focus', 'solution', 'suggest', 'review', ...verdict, 'ship', 'sleep'];
+  }
+
+  const SPINNER = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+  const ARM = ['-', '~', '=', '~'];
+  const TOKENS = ['{ }', '=>', ';', '//', '</>', '()', '[]', '&&'];
+  const WINK = '( ^_~)';
+
+  function initLogoV2(): void {
+    const logo = document.querySelector<HTMLElement>('.logo-v2');
+    if (!logo) return;
+    const face = logo.querySelector<HTMLElement>('.face');
+    const arm = logo.querySelector<HTMLElement>('.arm');
+    const laptop = logo.querySelector<HTMLElement>('.laptop');
+    const status = logo.querySelector<HTMLElement>('.status');
+    const screen = logo.querySelector<HTMLElement>('.screen');
+    const agentEl = logo.querySelector<HTMLElement>('.agent');
+    if (!face || !arm || !laptop || !status || !screen || !agentEl) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current: Stage = STAGES.idle;
+    let auto = true;
+    let hovering = false;
+    let loopN = 0;
+    let idx = 0;
+    let stageTimer: ReturnType<typeof setTimeout> | undefined;
+    let typingTimer: ReturnType<typeof setInterval> | undefined;
+    let spinnerTimer: ReturnType<typeof setInterval> | undefined;
+    let pending: ReturnType<typeof setTimeout>[] = [];
+
+    function emit(text: string, kind = 'code', dx = Math.round(Math.random() * 14 - 4)) {
+      if (!screen || screen.childElementCount > 6) return;
+      const g = document.createElement('span');
+      g.className = `glyph ${kind}`;
+      g.textContent = text;
+      g.style.setProperty('--dx', `${dx}px`);
+      g.addEventListener('animationend', () => g.remove());
+      screen.appendChild(g);
+    }
+
+    function stopTimers() {
+      clearTimeout(stageTimer);
+      clearInterval(typingTimer);
+      clearInterval(spinnerTimer);
+      typingTimer = spinnerTimer = undefined;
+      pending.forEach(clearTimeout);
+      pending = [];
+    }
+
+    function apply(def: Stage) {
+      clearInterval(typingTimer);
+      clearInterval(spinnerTimer);
+      typingTimer = spinnerTimer = undefined;
+      pending.forEach(clearTimeout);
+      pending = [];
+
+      current = def;
+      logo!.dataset.state = def.state;
+      logo!.dataset.agent = def.agent ?? '0';
+      face!.textContent = hovering ? WINK : def.face;
+      agentEl!.textContent = def.agentFace ?? '[•_•]';
+      arm!.textContent = '-';
+      laptop!.textContent = '_/';
+
+      if (def.status === 'spinner') {
+        let i = 0;
+        status!.textContent = SPINNER[0];
+        spinnerTimer = setInterval(() => { status!.textContent = SPINNER[++i % SPINNER.length]; }, 90);
+      } else {
+        status!.textContent = def.status ?? '';
+      }
+
+      if (def.typing) {
+        let t = 0;
+        typingTimer = setInterval(() => {
+          t++;
+          arm!.textContent = ARM[t % ARM.length];
+          laptop!.textContent = t % 2 ? '_|' : '_/';
+          if (t % 2 === 0) emit(TOKENS[Math.floor(Math.random() * TOKENS.length)]);
+        }, 110);
+      }
+      def.emit?.forEach((text, i) => pending.push(setTimeout(() => emit(text, 'agent', i * 24 - 4), 250 + i * 500)));
+      if (def.ship) emit('↗ prod', 'ship');
+      if (def.closeLaptop) pending.push(setTimeout(() => { laptop!.textContent = '__'; }, 450));
+    }
+
+    function next() {
+      if (!auto || document.hidden) return;
+      const order = loopOrder(loopN);
+      const def = STAGES[order[idx]];
+      apply(def);
+      idx++;
+      if (idx >= order.length) { idx = 0; loopN++; }
+      stageTimer = setTimeout(next, def.dur);
+    }
+
+    /** Plays a one-off reaction, then resumes the story where it was. */
+    function react(name: string) {
+      if (reduced || !auto) return;
+      clearTimeout(stageTimer);
+      const def = STAGES[name];
+      apply(def);
+      stageTimer = setTimeout(next, def.dur);
+    }
+
+    // ── Hover: wink (the arm already types faster via CSS)
+    logo.addEventListener('mouseenter', () => { hovering = true; face.textContent = WINK; });
+    logo.addEventListener('mouseleave', () => { hovering = false; face.textContent = current.face; });
+
+    // ── Easter egg: clicking the logo while already on the home page serves a coffee
+    logo.addEventListener('click', (event) => {
+      const target = new URL(logo.getAttribute('href') ?? '/', location.href).pathname.replace(/\/$/, '');
+      if (location.pathname.replace(/\/$/, '') === target) {
+        event.preventDefault();
+        react('coffee');
+      }
+    });
+
+    // ── Reactions to what happens on the site
+    document.addEventListener('logo:happy', () => react('happy'));
+    document.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement | null)?.closest('a[download]')) react('happy');
+    });
+
+    // ── Blinking
+    function scheduleBlink() {
+      setTimeout(() => {
+        if (!document.hidden && !hovering && current.face.includes('°')) {
+          const shown = current;
+          face!.textContent = shown.face.replace(/°/g, '-');
+          setTimeout(() => { if (current === shown && !hovering) face!.textContent = shown.face; }, 140);
+        }
+        scheduleBlink();
+      }, 2500 + Math.random() * 2500);
+    }
+
+    // ── Head follows the pointer
+    function trackPointer() {
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+      let raf = 0;
+      window.addEventListener('pointermove', (event) => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const rect = logo!.getBoundingClientRect();
+          const dx = (event.clientX - (rect.left + rect.width / 2)) / 300;
+          logo!.style.setProperty('--look', String(Math.max(-1, Math.min(1, dx))));
+        });
+      }, { passive: true });
+    }
+
+    // ── Pause when the tab is hidden
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopTimers();
+      else if (auto) next();
+    });
+
+    apply(STAGES.idle);
+
+    // ?logo-state=bug (any state name) freezes the logo on that state, handy for screenshots
+    const forced = new URLSearchParams(location.search).get('logo-state');
+    if (forced && STAGES[forced]) {
+      auto = false;
+      apply(STAGES[forced]);
+      return;
+    }
+
+    if (!reduced) {
+      stageTimer = setTimeout(next, STAGES.idle.dur);
+      scheduleBlink();
+      trackPointer();
+    }
+  }
+
+  initLogoV2();
+</script>

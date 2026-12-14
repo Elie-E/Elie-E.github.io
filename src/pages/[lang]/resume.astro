@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getPersonalInfo, getExperiences, getEducation, formatDate } from '../../data';
+import { getPersonalInfo, getExperiencesDev, getBackgroundExperiences, getEducation, formatDate, getResumeSummary, getSkillGroups, getResumeProjects, getCertifications, getResumeLabels } from '../../data';
 import { languages } from '../../types';
 
 export async function getStaticPaths() {
@@ -11,266 +11,225 @@ export async function getStaticPaths() {
 
 const lang = Astro.params.lang || 'en';
 const personalInfo = getPersonalInfo(lang);
-const experiences = getExperiences(lang);
+const experiences = getExperiencesDev(lang);
+const earlier = getBackgroundExperiences(lang);
 const education = getEducation(lang);
+const summary = getResumeSummary(lang);
+const skillGroups = getSkillGroups(lang);
+const projects = getResumeProjects(lang);
+const certifications = getCertifications(lang);
+const labels = getResumeLabels(lang);
 
 const currentPath = `/${lang}/resume`;
 const currentLang = lang;
 const canonical = `https://elie-e.github.io/${lang}/resume`;
 
-// Resume page translations
-const resumeTranslations = {
-  fr: {
-    title: 'CV',
-    subtitle: 'Expérience Professionnelle & Formation',
-    personalInfo: 'Informations Personnelles',
-    name: 'Nom',
-    title_label: 'Titre',
-    location: 'Localisation',
-    email: 'Email',
-    linkedin: 'LinkedIn',
-    website: 'Site Web',
-    profile: 'Profil',
-    portfolio: 'Portfolio',
-    summary: 'Résumé Professionnel',
-    experience: 'Expérience Professionnelle',
-    education: 'Formation',
-    skills: 'Compétences & Langues',
-    languages: 'Langues',
-    certifications: 'Certifications',
-    downloadCV: 'Télécharger mon CV',
-    home: 'Accueil',
-    blog: 'Blog',
-    contact: 'Contact',
-    years: 'ans',
-    age: 'Âge',
-    present: 'Présent',
-    months: 'mois',
-    days: 'jours',
-    hours: 'heures',
-    minutes: 'minutes',
-    seconds: 'secondes'
-  },
-  en: {
-    title: 'Resume',
-    subtitle: 'Professional Experience & Education',
-    personalInfo: 'Personal Information',
-    name: 'Name',
-    title_label: 'Title',
-    location: 'Location',
-    email: 'Email',
-    linkedin: 'LinkedIn',
-    website: 'Website',
-    profile: 'Profile',
-    portfolio: 'Portfolio',
-    summary: 'Professional Summary',
-    experience: 'Professional Experience',
-    education: 'Education',
-    skills: 'Skills & Languages',
-    languages: 'Languages',
-    certifications: 'Certifications',
-    downloadCV: 'Download my CV',
-    home: 'Home',
-    blog: 'Blog',
-    contact: 'Contact',
-    years: 'years',
-    age: 'Age',
-    present: 'Present',
-    months: 'months',
-    days: 'days',
-    hours: 'hours',
-    minutes: 'minutes',
-    seconds: 'seconds'
-  },
-  es: {
-    title: 'Currículum',
-    subtitle: 'Experiencia Profesional y Educación',
-    personalInfo: 'Información Personal',
-    name: 'Nombre',
-    title_label: 'Título',
-    location: 'Ubicación',
-    email: 'Email',
-    linkedin: 'LinkedIn',
-    website: 'Sitio Web',
-    profile: 'Perfil',
-    portfolio: 'Portafolio',
-    summary: 'Resumen Profesional',
-    experience: 'Experiencia Profesional',
-    education: 'Educación',
-    skills: 'Habilidades e Idiomas',
-    languages: 'Idiomas',
-    certifications: 'Certificaciones',
-    downloadCV: 'Descargar mi CV',
-    home: 'Inicio',
-    blog: 'Blog',
-    contact: 'Contacto',
-    years: 'años',
-    age: 'Edad',
-    present: 'Presente',
-    months: 'meses',
-    days: 'días',
-    hours: 'horas',
-    minutes: 'minutos',
-    seconds: 'segundos'
-  },
+const pageTitles: Record<string, { title: string; download: string; mobility: string }> = {
+  fr: { title: 'CV', download: 'Télécharger le CV (PDF)', mobility: 'Localisation' },
+  en: { title: 'Resume', download: 'Download resume (PDF)', mobility: 'Location' },
+  es: { title: 'Currículum', download: 'Descargar currículum (PDF)', mobility: 'Ubicación' },
 };
-
-const t = resumeTranslations[lang as keyof typeof resumeTranslations] || resumeTranslations.en;
+const t = pageTitles[lang] ?? pageTitles.en;
+const pdfUrl = `/cv/alban-cv-${lang}.pdf`;
+const stripProtocol = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
 
-<Layout 
-  title={`${t.title} - ${personalInfo.name}`}
-  description={personalInfo.bio}
+<Layout
+  title={`${t.title} - ${personalInfo.name} - ${personalInfo.title}`}
+  description={`${personalInfo.title} · ${personalInfo.subtitle}. ${summary[0]}`}
   canonical={canonical}
   currentPath={currentPath}
   currentLang={currentLang}
 >
   <main class="container mx-auto px-4 py-8">
     <div class="max-w-4xl mx-auto">
-      <!-- Header -->
-      <div class="text-center mb-8">
-        <h1 class="text-3xl md:text-4xl font-bold mb-2">{t.title}</h1>
-        <p class="text-gray-600">{t.subtitle}</p>
-      </div>
 
-      <!-- Personal Info -->
-      <section class="bg-gray-100 p-6 rounded-lg mb-8">
-        <!-- <h2 class="text-2xl font-semibold mb-4">{t.personalInfo}</h2> -->
-        <div class="grid md:grid-cols-2 gap-4">
-          <div>
-            <p><strong>{t.name}:</strong> {personalInfo.name}</p>
-            <p><strong>{t.title_label}:</strong> {personalInfo.title}</p>
-            <p class="text-gray-600 italic mt-1 mb-1">{personalInfo.tagline}</p>
-            <p><strong>{t.location}:</strong> {personalInfo.location}</p>
-          </div>
-          <div>
-                  <p><strong>{t.experience}:</strong> {experiences[0].duration}</p>
-          </div>
-        </div>
-      </section>
+      <!-- Header -->
+      <header class="bg-gray-100 p-6 rounded-lg mb-8">
+        <h1 class="text-3xl md:text-4xl font-bold mb-1">{personalInfo.name}</h1>
+        <p class="text-xl font-semibold text-blue-700">{personalInfo.title}</p>
+        <p class="text-gray-600 mb-3">{personalInfo.subtitle}</p>
+        <ul class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-gray-700">
+          <li>{t.mobility}: {personalInfo.location}</li>
+          {personalInfo.email && <li>Email: <a class="text-blue-600 hover:underline" href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a></li>}
+          <li>LinkedIn: <a class="text-blue-600 hover:underline" href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer">{stripProtocol(personalInfo.linkedin)}</a></li>
+          <li>GitHub: <a class="text-blue-600 hover:underline" href={personalInfo.github} target="_blank" rel="noopener noreferrer">{stripProtocol(personalInfo.github)}</a></li>
+          <li>Web: <a class="text-blue-600 hover:underline" href={personalInfo.website}>{stripProtocol(personalInfo.website)}</a></li>
+        </ul>
+      </header>
 
       <!-- Professional Summary -->
       <section class="mb-8">
-        <h2 class="text-2xl font-semibold mb-4">{t.summary}</h2>
+        <h2 class="text-2xl font-semibold mb-4">{labels.summary}</h2>
         <div class="text-gray-700 leading-relaxed mb-6 space-y-3">
-          {personalInfo.bio.split(/\n\s*\n/).map((paragraph) => (
-            <p>{paragraph.trim()}</p>
+          {summary.map((paragraph) => (
+            <p>{paragraph}</p>
           ))}
         </div>
-        <!-- Download PDF Button -->
         <div class="flex justify-center no-print">
           <a
-            href={`/${lang}/resume-print`}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={pdfUrl}
+            download
             class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
           >
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
             </svg>
-            {t.downloadCV}
+            {t.download}
           </a>
-        </div>
-      </section>
-
-      <!-- Experience -->
-      <section class="mb-8">
-        <h2 class="text-2xl font-semibold mb-6">{t.experience}</h2>
-        <div class="space-y-6">
-          {experiences.map(exp => {
-            const startDate = formatDate(exp.startDate, lang);
-            const endDate = exp.endDate ? formatDate(exp.endDate, lang) : t.present;
-            const period = `${startDate} - ${endDate}`;
-            
-            return (
-              <div class="border-l-4 border-blue-600 pl-6">
-                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
-                  <h3 class="text-xl font-semibold">{exp.position}</h3>
-                  <span class="text-gray-600 text-sm">{period}</span>
-                </div>
-                <p class="text-blue-600 font-medium mb-2">{exp.company}</p>
-                <p class="text-gray-600 mb-3">{exp.location}</p>
-                <p class="text-gray-700 mb-3">{exp.description}</p>
-                {exp.achievements && exp.achievements.length > 0 && (
-                  <ul class="divide-y divide-gray-200 text-gray-700 mb-3 text-sm">
-                    {exp.achievements.map(achievement => (
-                      <li class="font-semibold py-1.5 flex gap-2 items-start">
-                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0"></span>
-                        <span>{achievement}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {exp.technologies && exp.technologies.length > 0 && (
-                  <p class="text-sm text-gray-500 mt-2">
-                    <span class="font-medium">Technologies :</span> {exp.technologies.join(', ')}
-                  </p>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <!-- Education -->
-      <section class="mb-8">
-        <h2 class="text-2xl font-semibold mb-6">{t.education}</h2>
-        <div class="space-y-4">
-          {education.map(edu => {
-            const period = `${edu.startDate} - ${edu.endDate}`;
-            return (
-              <div class="bg-gray-100 p-4 rounded-lg">
-                <div class="flex flex-col mb-2">
-                  <h3 class="text-lg font-semibold">{edu.title}</h3>
-                  <p>{edu.subtitle}</p>
-                  {/* <span class="text-gray-600 text-sm">{period}</span> */}
-                </div>
-                <p class="text-blue-600 font-medium">{edu.institution}</p>
-                {edu.location && <p class="text-gray-600">{edu.location}</p>}
-                {edu.grade && <p class="text-gray-600">Note: {edu.grade}</p>}
-              </div>
-            );
-          })}
         </div>
       </section>
 
       <!-- Skills -->
       <section class="mb-8">
-        <h2 class="text-2xl font-semibold mb-6">{t.skills}</h2>
+        <h2 class="text-2xl font-semibold mb-4">{labels.skills}</h2>
+        <dl class="space-y-3">
+          {skillGroups.map(group => (
+            <div class="md:grid md:grid-cols-[14rem_1fr] md:gap-4">
+              <dt class="font-semibold text-gray-900">{group.label}</dt>
+              <dd class="text-gray-700">
+                {group.items.join(' · ')}
+                {group.tools && (
+                  <span class="block text-sm text-gray-500 mt-1">{labels.tools} : {group.tools.join(' · ')}</span>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <!-- Experience -->
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-6">{labels.experience}</h2>
+        <div class="space-y-8">
+          {experiences.map(exp => {
+            const period = `${formatDate(exp.startDate, lang)} - ${exp.endDate ? formatDate(exp.endDate, lang) : labels.present}`;
+            return (
+              <article class="border-l-4 border-blue-600 pl-6">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-1">
+                  <h3 class="text-xl font-semibold">{exp.position}</h3>
+                  <span class="text-gray-600 text-sm">{period}</span>
+                </div>
+                <p class="text-blue-600 font-medium mb-1">{exp.company} · {exp.location}</p>
+                <p class="text-gray-700 mb-3">{exp.description}</p>
+                {exp.sections && exp.sections.map(section => (
+                  <div class="mb-3">
+                    <h4 class="font-semibold text-gray-900 text-sm mb-1">{section.title}</h4>
+                    <ul class="list-disc pl-5 text-gray-700 text-sm space-y-1">
+                      {section.items.map(item => <li>{item}</li>)}
+                    </ul>
+                  </div>
+                ))}
+                {exp.achievements && exp.achievements.length > 0 && (
+                  <ul class="list-disc pl-5 text-gray-700 text-sm space-y-1 mb-3">
+                    {exp.achievements.map(item => <li>{item}</li>)}
+                  </ul>
+                )}
+                {exp.technologies.length > 0 && (
+                  <p class="text-sm text-gray-500 mt-2">
+                    <span class="font-medium">{lang === 'fr' ? 'Environnement' : lang === 'es' ? 'Entorno' : 'Environment'} :</span> {exp.technologies.join(', ')}
+                  </p>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <!-- Earlier career -->
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">{labels.earlierCareer}</h2>
+        <ul class="space-y-3">
+          {earlier.map(exp => (
+            <li>
+              <p class="font-semibold">{exp.position} · <span class="text-blue-600">{exp.company}</span> <span class="text-gray-500 text-sm font-normal">({formatDate(exp.startDate, lang)} - {exp.endDate ? formatDate(exp.endDate, lang) : labels.present})</span></p>
+              <p class="text-gray-700 text-sm">{exp.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Projects -->
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">{labels.projects}</h2>
+        <ul class="space-y-4">
+          {projects.map(project => (
+            <li>
+              <p class="font-semibold">{project.name} <span class="text-gray-500 text-sm font-normal">· {project.tag}</span> · <a class="text-blue-600 hover:underline text-sm" href={project.url} target="_blank" rel="noopener noreferrer">{stripProtocol(project.url)}</a></p>
+              <p class="text-gray-700 text-sm">{project.description}</p>
+              <p class="text-gray-500 text-sm">{project.stack.join(' · ')}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Education & certifications -->
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">{labels.education}</h2>
+        <div class="space-y-3">
+          {education.map(edu => (
+            <div>
+              <p class="font-semibold">{edu.title} {edu.subtitle}</p>
+              <p class="text-blue-600">{edu.institution}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">{labels.certifications}</h2>
         <div class="grid md:grid-cols-2 gap-6">
-          <!-- Languages -->
           <div>
-            <h3 class="text-lg font-semibold mb-4">{t.languages}</h3>
+            <h3 class="text-lg font-semibold mb-2">{labels.obtained}</h3>
             <ul class="space-y-2">
-              {personalInfo.languages.map(lang => (
+              {certifications.filter(c => c.status === 'obtained').map(cert => (
                 <li class="flex items-center gap-2">
-                  <div class="w-2 h-2 bg-blue-600 rounded-full"></div>
-                  {lang}
+                  <div class="w-2 h-2 bg-green-600 rounded-full shrink-0"></div>
+                  {cert.url
+                    ? <a href={cert.url} target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">{cert.label}</a>
+                    : cert.label}
                 </li>
               ))}
             </ul>
           </div>
-
-          <!-- Certifications -->
           <div>
-            <h3 class="text-lg font-semibold mb-4">{t.certifications}</h3>
+            <h3 class="text-lg font-semibold mb-2">{labels.inProgress}</h3>
             <ul class="space-y-2">
-              {personalInfo.certifications.map(cert => (
+              {certifications.filter(c => c.status === 'in-progress').map(cert => (
                 <li class="flex items-center gap-2">
-                  <div class="w-2 h-2 bg-green-600 rounded-full"></div>
-                  {cert.url
-                    ? <a href={cert.url} target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">{cert.label}</a>
-                    : cert.label
-                  }
+                  <div class="w-2 h-2 bg-amber-500 rounded-full shrink-0"></div>
+                  <span>{cert.label}{cert.note ? ` (${cert.note})` : ''}</span>
                 </li>
               ))}
             </ul>
           </div>
         </div>
-        
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">{labels.languages}</h2>
+        <ul class="space-y-2">
+          {personalInfo.languages.map(language => (
+            <li class="flex items-center gap-2">
+              <div class="w-2 h-2 bg-blue-600 rounded-full shrink-0"></div>
+              {language}
+            </li>
+          ))}
+        </ul>
       </section>
 
     </div>
   </main>
-</Layout>
 
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": personalInfo.name,
+    "jobTitle": personalInfo.title,
+    "description": summary.join(' '),
+    "url": "https://elie-e.github.io",
+    "sameAs": [personalInfo.linkedin, personalInfo.github],
+    "worksFor": { "@type": "Organization", "name": "Advercity" },
+    "knowsAbout": skillGroups.flatMap(g => g.items)
+  })} />
+</Layout>

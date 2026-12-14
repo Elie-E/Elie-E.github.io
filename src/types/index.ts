@@ -28,6 +28,7 @@ export interface PersonalInfo {
   tagline: string;
   email: string;
   linkedin: string;
+  github: string;
   website: string;
   location: string;
   bio: string;
@@ -77,7 +78,11 @@ export interface Experience {
   technologies: string[];
   duration: string;
   type: 'CDI' | 'Freelance' | 'Stage' | 'Internship' | 'Full-time';
+  /** 'engineering' = software roles, 'background' = earlier career (compact on the CV). */
+  group?: 'engineering' | 'background';
   achievements?: string[];
+  /** Achievements grouped by theme (used for the main engineering role). */
+  sections?: { title: string; items: string[] }[];
 }
 
 export interface Education {
