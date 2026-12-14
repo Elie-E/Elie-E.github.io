@@ -34,6 +34,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Needed by scripts/generate-pdf.mjs to check the text extracted from the generated resume PDFs
+      - name: Install poppler-utils (pdftotext)
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
       - name: Build with Astro
         run: npm run build
         env:
